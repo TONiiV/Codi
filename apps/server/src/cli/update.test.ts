@@ -657,7 +657,7 @@ it.layer(NodeServices.layer)("t3 update with a service whose home it cannot read
       yield* fs.writeFileString(runtime.entryPath, "");
       yield* fs.writeFileString(runtime.sentinelPath, `${targetVersion}\n`);
       const unitPath = path.join(baseDir, "t3code.service");
-      // A unit that names no home T3 Code can read, such as a quoted Environment= line.
+      // A unit that names no home Codi can read, such as a quoted Environment= line.
       const service = Layer.mock(BootService.BootService, {
         status: Effect.succeed<BootService.BootServiceStatus>({
           supported: true,
