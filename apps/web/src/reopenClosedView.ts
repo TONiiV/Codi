@@ -164,7 +164,7 @@ export async function reopenClosedView(
       panels.openLinkedThread(ref, surface);
       break;
     case "task":
-      // Telescope's panel records no closed tabs, so none arrives here.
+    // Telescope's panel records no closed tabs, so none arrives here.
     case "workflow-run":
       return false;
     default:

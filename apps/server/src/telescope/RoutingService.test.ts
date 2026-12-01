@@ -31,7 +31,7 @@ const codex = ProviderInstanceId.make("codex");
 const claude = ProviderInstanceId.make("claude");
 const disabled = ProviderInstanceId.make("cursor");
 const retired = ProviderInstanceId.make("retired");
-const apiOnly = ProviderInstanceId.make("grok");
+const apiOnly = ProviderInstanceId.make("opencode");
 const web = ProjectId.make("project-web");
 const api = ProjectId.make("project-api");
 
@@ -232,7 +232,7 @@ const layer = Layer.mergeAll(
       providerInstances: {
         [claude]: { driver: ProviderDriverKind.make("claudeAgent") },
         [disabled]: { driver: ProviderDriverKind.make("cursor"), enabled: false },
-        [apiOnly]: { driver: ProviderDriverKind.make("grok"), enabled: false },
+        [apiOnly]: { driver: ProviderDriverKind.make("opencode"), enabled: false },
       },
       projectSettingsOverrides: {
         [api]: { providerInstances: { [codex]: { enabled: false }, [apiOnly]: { enabled: true } } },
