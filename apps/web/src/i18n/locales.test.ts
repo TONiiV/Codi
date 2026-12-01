@@ -1,3 +1,4 @@
+import { gtFallback } from "gt-react";
 import { visit } from "jsonc-parser";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -6,6 +7,7 @@ import en from "./locales/en.json";
 import enText from "./locales/en.json?raw";
 import zhCN from "./locales/zh-CN.json";
 import zhCNText from "./locales/zh-CN.json?raw";
+import ru from "./translations/ru.json";
 
 // Each key maps to its sorted placeholders, or a per-locale marker when the value is not a usable
 // translation, so a missing key, a renamed placeholder and a blank or non-string value all differ.
@@ -83,5 +85,36 @@ describe("resolveWebLocaleSelection", () => {
       catalogLocale: catalog,
       formattingLocale: formatting,
     });
+  });
+
+  it("system follows the desktop OS languages over the pinned browser list", () => {
+    const pinned = ["en-US", "fr-FR", "fr"];
+    expect(resolveWebLocaleSelection("system", pinned, ["fr-FR", "fr"])).toEqual({
+      catalogLocale: "fr",
+      formattingLocale: undefined,
+    });
+    expect(resolveWebLocaleSelection("system", pinned, [])).toEqual({
+      catalogLocale: "en",
+      formattingLocale: undefined,
+    });
+    expect(resolveWebLocaleSelection("de", pinned, ["fr-FR"])).toEqual({
+      catalogLocale: "de",
+      formattingLocale: "de",
+    });
+  });
+});
+
+describe("ru catalog", () => {
+  it.each([
+    [
+      1,
+      "Промпт восстановлен или удалён до сохранения 1 изображения. Прикрепите его снова, если оно ещё нужно.",
+    ],
+    [
+      21,
+      "Промпт восстановлен или удалён до сохранения 21 изображения. Прикрепите их снова, если они ещё нужны.",
+    ],
+  ])("asks to reattach the stash images that did not save (%i)", (count, expected) => {
+    expect(gtFallback(ru["7a4f60ec9438cac3"], { count, $locale: "ru" })).toBe(expected);
   });
 });

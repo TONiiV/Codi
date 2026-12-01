@@ -6,7 +6,7 @@ export const pl: Messages = {
     defaultTitle: "Codi",
     defaultDescription: "Codi. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
     socialImageAlt:
-      "Codi: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, Cursor, OpenCode, Grok i Antigravity.",
+      "Codi: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build i Antigravity.",
     homeLabel: "Strona główna Codi",
     download: "Pobierz",
     starsLabel: "Oznacz Codi gwiazdką na GitHubie, {stars} gwiazdek",
@@ -24,7 +24,7 @@ export const pl: Messages = {
     description: "Codi. Open source'owa płaszczyzna sterowania dla agentów kodujących.",
     heroTitle: ["Open source'owa", "płaszczyzna sterowania", "dla agentów kodujących."],
     heroSub:
-      "Orkiestruj Claude Code, Codex, Antigravity, OpenCode, Cursor i Grok z jednego miejsca. Używaj własnej subskrypcji. Sforkuj całość.",
+      "Orkiestruj Claude Code, Codex, Antigravity, OpenCode, Grok Build z jednego miejsca. Używaj własnej subskrypcji. Sforkuj całość.",
     downloadForMac: "Pobierz na macOS",
     downloadForWindows: "Pobierz na Windows",
     downloadForLinux: "Pobierz na Linuksa",
@@ -39,7 +39,7 @@ export const pl: Messages = {
     readPost: "Przeczytaj post {handle} na X",
     harnessTitle: "Przynieś własną subskrypcję",
     harnessBody:
-      "Codi nie odsprzedaje tokenów. Podłącz Claude Code, Codex, Antigravity, OpenCode, Cursor lub Grok z danymi uwierzytelniającymi, które już masz. My nimi orkiestrujemy, a Ty zachowujesz swój plan.",
+      "Codi nie odsprzedaje tokenów. Podłącz Claude Code, Codex, Antigravity, OpenCode lub Grok Build z danymi uwierzytelniającymi, które już masz. My nimi orkiestrujemy, a Ty zachowujesz swój plan.",
     googleSignIn: "Logowanie Google",
     harnessPoints: [
       "Bez odsprzedaży kluczy. Bez limitów.",

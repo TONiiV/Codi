@@ -165,6 +165,7 @@ export async function reopenClosedView(
       break;
     case "task":
       // Telescope's panel records no closed tabs, so none arrives here.
+    case "workflow-run":
       return false;
     default:
       panels.open(ref, surface.kind);
