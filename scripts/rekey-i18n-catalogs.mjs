@@ -8,12 +8,8 @@ import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
 import * as NodePath from "node:path";
 
-// Same commands as scripts/i18n-check.ts.
-const GENERATE = {
-  "apps/web": ["node_modules/.bin/gt", "generate"],
-  "apps/mobile": ["node_modules/.bin/gt", "generate"],
-  "apps/desktop": [process.execPath, "scripts/i18n-generate.mjs"],
-};
+// Same apps and gt entry point as scripts/i18n-check.ts.
+const APPS = ["apps/web", "apps/mobile", "apps/desktop"];
 
 const root = NodePath.resolve(import.meta.dirname, "..");
 const readJson = (file) => JSON.parse(NodeFS.readFileSync(file, "utf8"));
@@ -25,7 +21,7 @@ const textOf = (value) =>
     : JSON.stringify(value)
   ).replaceAll(/\s+/g, " ");
 
-for (const [app, [command, ...args]] of Object.entries(GENERATE)) {
+for (const app of APPS) {
   const appDir = NodePath.join(root, app);
   const configPath = NodePath.join(appDir, "gt.config.json");
   if (!NodeFS.existsSync(configPath)) continue;
@@ -42,10 +38,14 @@ for (const [app, [command, ...args]] of Object.entries(GENERATE)) {
       tmpConfig,
       JSON.stringify({ ...config, locales: [], files: { gt: { output: `${tmp}/[locale].json` } } }),
     );
-    NodeChildProcess.execFileSync(command, [...args, "--config", tmpConfig], {
-      cwd: appDir,
-      stdio: ["ignore", "ignore", "inherit"],
-    });
+    NodeChildProcess.execFileSync(
+      process.execPath,
+      ["node_modules/gt/bin/main.js", "generate", "--config", tmpConfig],
+      {
+        cwd: appDir,
+        stdio: ["ignore", "ignore", "inherit"],
+      },
+    );
     generated = readJson(NodePath.join(tmp, `${config.defaultLocale}.json`));
   } finally {
     NodeFS.rmSync(tmp, { recursive: true, force: true });
