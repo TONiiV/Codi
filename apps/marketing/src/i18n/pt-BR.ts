@@ -7,6 +7,7 @@ export const ptBR: Messages = {
     socialImageAlt:
       "Codi: o painel de controle open source para agentes de programação, com Claude Code, Codex, OpenCode, Grok Build e Antigravity.",
     homeLabel: "Página inicial do Codi",
+    docs: "Docs",
     download: "Baixar",
     starsLabel: "Dê uma estrela ao Codi no GitHub, {stars} estrelas",
     githubStars: "{stars} estrelas no GitHub",

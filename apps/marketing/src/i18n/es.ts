@@ -7,6 +7,7 @@ export const es: Messages = {
     socialImageAlt:
       "Codi: el panel de control de código abierto para agentes de programación, con Claude Code, Codex, OpenCode, Grok Build y Antigravity.",
     homeLabel: "Inicio de Codi",
+    docs: "Docs",
     download: "Descargar",
     starsLabel: "Dale una estrella a Codi en GitHub, {stars} estrellas",
     githubStars: "{stars} estrellas en GitHub",

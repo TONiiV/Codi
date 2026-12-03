@@ -7,6 +7,7 @@ export const ja: Messages = {
     socialImageAlt:
       "Codi：オープンソースのコーディングエージェント制御プレーン。Claude Code、Codex、OpenCode、Grok Build、Antigravity に対応。",
     homeLabel: "Codi ホーム",
+    docs: "ドキュメント",
     download: "ダウンロード",
     starsLabel: "GitHub で Codi にスターを付ける（{stars} スター）",
     githubStars: "GitHub スター {stars}",

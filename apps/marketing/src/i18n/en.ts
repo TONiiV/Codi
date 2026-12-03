@@ -7,6 +7,7 @@ export const en = {
     socialImageAlt:
       "Codi: the open-source control plane for coding agents, with Claude Code, Codex, OpenCode, Grok Build and Antigravity.",
     homeLabel: "Codi home",
+    docs: "Docs",
     download: "Download",
     starsLabel: "Star Codi on GitHub, {stars} stars",
     githubStars: "{stars} GitHub stars",

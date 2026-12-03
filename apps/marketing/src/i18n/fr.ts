@@ -7,6 +7,7 @@ export const fr: Messages = {
     socialImageAlt:
       "Codi : le poste de pilotage open source pour agents de codage, avec Claude Code, Codex, OpenCode, Grok Build et Antigravity.",
     homeLabel: "Accueil Codi",
+    docs: "Docs",
     download: "Télécharger",
     starsLabel: "Mettre une étoile à Codi sur GitHub, {stars} étoiles",
     githubStars: "{stars} étoiles sur GitHub",

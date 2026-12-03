@@ -7,6 +7,7 @@ export const ru: Messages = {
     socialImageAlt:
       "Codi: открытый пульт управления ИИ-агентами для программирования. Claude Code, Codex, OpenCode, Grok Build и Antigravity.",
     homeLabel: "Главная страница Codi",
+    docs: "Документация",
     download: "Скачать",
     starsLabel: "Поставить звезду Codi на GitHub, звёзд: {stars}",
     githubStars: "{stars} звёзд на GitHub",

@@ -8,6 +8,7 @@ export const pl: Messages = {
     socialImageAlt:
       "Codi: open source'owa płaszczyzna sterowania dla agentów kodujących, z Claude Code, Codex, OpenCode, Grok Build i Antigravity.",
     homeLabel: "Strona główna Codi",
+    docs: "Dokumentacja",
     download: "Pobierz",
     starsLabel: "Oznacz Codi gwiazdką na GitHubie, {stars} gwiazdek",
     githubStars: "{stars} gwiazdek na GitHubie",

@@ -1,6 +1,6 @@
-import { gtFallback } from "gt-react";
+import { getCurrentMessages, initializeGT, msg, part, plural } from "gt-react/testing";
 import { visit } from "jsonc-parser";
-import { describe, expect, it } from "vite-plus/test";
+import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
 import { resolveWebLocaleSelection } from "./locales";
 import en from "./locales/en.json";
@@ -105,6 +105,10 @@ describe("resolveWebLocaleSelection", () => {
 });
 
 describe("ru catalog", () => {
+  // The testing entry renders this catalog with no provider.
+  beforeAll(() => initializeGT({ defaultLocale: "en", locale: "ru", translations: { ru } }));
+  afterAll(() => initializeGT());
+
   it.each([
     [
       1,
@@ -115,6 +119,17 @@ describe("ru catalog", () => {
       "Промпт восстановлен или удалён до сохранения 21 изображения. Прикрепите их снова, если они ещё нужны.",
     ],
   ])("asks to reattach the stash images that did not save (%i)", (count, expected) => {
-    expect(gtFallback(ru["7a4f60ec9438cac3"], { count, $locale: "ru" })).toBe(expected);
+    // The stash toast's sentence, as useComposerStash writes it.
+    expect(
+      getCurrentMessages()(
+        msg`${plural(
+          { count },
+          {
+            one: part`That prompt was restored or deleted before ${{ count }} image finished saving. Re-attach it if you still need it.`,
+            other: part`That prompt was restored or deleted before ${{ count }} images finished saving. Re-attach them if you still need them.`,
+          },
+        )}`,
+      ),
+    ).toBe(expected);
   });
 });
