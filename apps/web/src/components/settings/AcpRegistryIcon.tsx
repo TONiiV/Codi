@@ -34,7 +34,7 @@ async function checkedIconBlob(response: Response, t: TFunction = englishT): Pro
   return new Blob([bytes], { type: contentType });
 }
 
-export function loadCachedAcpRegistryIcon(iconUrl: string, t: TFunction = englishT): Promise<Blob> {
+function loadCachedAcpRegistryIcon(iconUrl: string, t: TFunction = englishT): Promise<Blob> {
   if (resolveOfficialAcpRegistryIconUrl(iconUrl) !== iconUrl) {
     return Promise.reject(new Error(t("settings.text.acpRegistryIconUrlWasNot")));
   }
