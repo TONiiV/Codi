@@ -886,6 +886,13 @@ export const layer: Layer.Layer<
         const checkpointCaptureCommandId = CommandId.make(
           `command:effect:checkpoint.capture:${input.run.id}`,
         );
+        const relay =
+          input.terminal.status === "failed" &&
+          input.terminal.failure.class === "usage_limit" &&
+          (yield* serverSettings.getSettings.pipe(
+            Effect.map((settings) => settings.usageLimitModelOrder.length > 0),
+            Effect.orElseSucceed(() => false),
+          ));
         // Stopped runs capture rollback points for the next message; enqueue before later starts on this effect lane.
         const finalization = {
           effects:
@@ -904,7 +911,16 @@ export const layer: Layer.Layer<
                     },
                   },
                 ]
-              : [],
+              : relay
+                ? [
+                    {
+                      id: `effect:usage-limit.relay:${input.run.id}`,
+                      commandId: CommandId.make(`usage-limit-relay:${input.run.id}`),
+                      threadId: input.run.threadId,
+                      request: { type: "usage-limit.relay" as const, runId: input.run.id },
+                    },
+                  ]
+                : [],
           events: [
             ...cascadedSubagentEvents,
             ...(yield* interruptLostToolCalls({

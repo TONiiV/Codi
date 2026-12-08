@@ -5871,5 +5871,11 @@
   "f8cfb0a4af931a49": "Ulubione",
   "47d674b1232b75b5": "{count, plural, =1 {Wyszukano pull requesty} other {Wyszukano pull requesty {count} razy}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Podjęto próbę wyszukania pull requestów} few {Podjęto {count} próby wyszukania pull requestów} other {Podjęto {count} prób wyszukania pull requestów}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Wyszukiwanie pull requestów} completed {Wyszukano pull requesty} failed {Nie udało się wyszukać pull requestów} declined {Odrzucono wyszukiwanie pull requestów} stopped {Przerwano wyszukiwanie pull requestów} other {Wyszukiwanie pull requestów}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Wyszukiwanie pull requestów} completed {Wyszukano pull requesty} failed {Nie udało się wyszukać pull requestów} declined {Odrzucono wyszukiwanie pull requestów} stopped {Przerwano wyszukiwanie pull requestów} other {Wyszukiwanie pull requestów}}",
+  "4c10210a7c32e04a": "Kolejność modeli zastępczych",
+  "4e2f0b15e9a66fbd": "Po wyczerpaniu limitu modelu bieżący wątek przejmuje pierwszy dostępny model z listy. Pusta lista wyłącza przejmowanie wątku.",
+  "dbd1ed0e208d65bb": "Wybierz środowisko, aby zmienić kolejność modeli zastępczych.",
+  "7703d0d4b0cf358c": "Dodaj model",
+  "8101bb8e3c7427bf": "Przenieś {name} w górę",
+  "bdedd5c7764a77a0": "Przenieś {name} w dół"
 }

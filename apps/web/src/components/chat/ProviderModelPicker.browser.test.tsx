@@ -1,5 +1,6 @@
 import {
   DEFAULT_CLIENT_SETTINGS,
+  EnvironmentId,
   ProviderDriverKind,
   ProviderInstanceId,
   type ModelSelection,
@@ -134,7 +135,8 @@ it("keeps a docked picker open after a pick and hands focus to that model's effo
     const [model, setModel] = useState("original");
     return (
       <ProviderModelPicker
-        environmentId={null}
+        environmentId={EnvironmentId.make("relay-test")}
+        isComposerOwned
         activeInstanceId={instanceId}
         model={model}
         lockedProvider={null}
@@ -160,6 +162,9 @@ it("keeps a docked picker open after a pick and hands focus to that model's effo
 
   await using screen = await render(<Picker />);
   await screen.getByRole("button", { name: "Choose model" }).click();
+  await expect
+    .element(page.getByRole("link", { name: "Model relay order" }))
+    .toHaveAttribute("href", "/settings/threads?machine=relay-test#usage-limit-model-order");
   const search = page.getByPlaceholder("Search models...");
   await expect.element(search).toHaveFocus();
   await userEvent.keyboard("{ArrowRight}");

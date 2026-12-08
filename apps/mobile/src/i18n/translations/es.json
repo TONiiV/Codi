@@ -5863,5 +5863,11 @@
   "f8cfb0a4af931a49": "Favoritos",
   "47d674b1232b75b5": "{count, plural, =1 {Se buscaron pull requests} other {Se buscaron pull requests {count} veces}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Se intentó buscar pull requests} other {Se intentó buscar pull requests {count} veces}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Buscando pull requests} completed {Se buscaron pull requests} failed {No se pudieron buscar pull requests} declined {Se rechazó la búsqueda de pull requests} stopped {Se detuvo la búsqueda de pull requests} other {Buscando pull requests}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Buscando pull requests} completed {Se buscaron pull requests} failed {No se pudieron buscar pull requests} declined {Se rechazó la búsqueda de pull requests} stopped {Se detuvo la búsqueda de pull requests} other {Buscando pull requests}}",
+  "4c10210a7c32e04a": "Orden de relevo de modelos",
+  "4e2f0b15e9a66fbd": "Cuando se agota la cuota de un modelo, el primer modelo disponible de la lista continúa el hilo. Deja la lista vacía para desactivar el relevo.",
+  "dbd1ed0e208d65bb": "Elige un entorno para editar su orden de relevo.",
+  "7703d0d4b0cf358c": "Añadir modelo",
+  "8101bb8e3c7427bf": "Subir {name}",
+  "bdedd5c7764a77a0": "Bajar {name}"
 }

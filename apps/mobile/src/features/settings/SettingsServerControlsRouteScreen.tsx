@@ -43,6 +43,7 @@ import {
   type ScopedMobileSettingsTarget,
 } from "./settings-scoped-server";
 import { PullRequestGlyph } from "../pull-requests/pullRequestGlyphs";
+import { UsageLimitModelOrder } from "./UsageLimitModelOrder";
 import { AutoSettleSettingsRows } from "./ThreadSettingsSections";
 import { supportsSharedSettingsSync } from "@t3tools/client-runtime/state/shared-settings";
 
@@ -407,6 +408,16 @@ function ServerSettingsDetail(props: { readonly page: SettingsPage }) {
                     onValueChange={(value) => write({ enableAgentBrowserAccess: value })}
                   />
                 </SettingsSection>
+                {!projectSelected && (
+                  <UsageLimitModelOrder
+                    environmentId={
+                      targets.length === 1 ? reference.environment.environmentId : null
+                    }
+                    order={reference.settings.usageLimitModelOrder}
+                    disabled={disabledFor("usageLimitModelOrder")}
+                    onChange={(usageLimitModelOrder) => write({ usageLimitModelOrder })}
+                  />
+                )}
                 <AutoSettleSettingsRows write={write} pending={pendingWrites > 0} />
               </>
             ) : null}

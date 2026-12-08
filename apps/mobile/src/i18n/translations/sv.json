@@ -5869,5 +5869,11 @@
   "f8cfb0a4af931a49": "Favoriter",
   "47d674b1232b75b5": "{count, plural, =1 {Sökte efter pull requests} other {Sökte efter pull requests {count} gånger}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Försökte söka efter pull requests} other {Försökte söka efter pull requests {count} gånger}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Söker efter pull requests} completed {Sökte efter pull requests} failed {Det gick inte att söka efter pull requests} declined {Sökning efter pull requests nekades} stopped {Sökning efter pull requests stoppades} other {Söker efter pull requests}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Söker efter pull requests} completed {Sökte efter pull requests} failed {Det gick inte att söka efter pull requests} declined {Sökning efter pull requests nekades} stopped {Sökning efter pull requests stoppades} other {Söker efter pull requests}}",
+  "4c10210a7c32e04a": "Ordning för reservmodeller",
+  "4e2f0b15e9a66fbd": "När en modell når sin användningsgräns fortsätter den första tillgängliga modellen i listan den aktuella tråden. Töm listan för att stänga av överlämning.",
+  "dbd1ed0e208d65bb": "Välj en miljö för att ändra ordningen för reservmodeller.",
+  "7703d0d4b0cf358c": "Lägg till modell",
+  "8101bb8e3c7427bf": "Flytta upp {name}",
+  "bdedd5c7764a77a0": "Flytta ned {name}"
 }

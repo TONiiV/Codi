@@ -13280,5 +13280,11 @@
   "38785e57e9d383b9": "Ajouter le projet et déplacer",
   "47d674b1232b75b5": "{count, plural, =1 {Pull requests recherchées} other {Recherche de pull requests effectuée {count} fois}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Tentative de recherche de pull requests} other {{count} tentatives de recherche de pull requests}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Recherche de pull requests} completed {Pull requests recherchées} failed {Échec de la recherche de pull requests} declined {Recherche de pull requests refusée} stopped {Recherche de pull requests arrêtée} other {Recherche de pull requests}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Recherche de pull requests} completed {Pull requests recherchées} failed {Échec de la recherche de pull requests} declined {Recherche de pull requests refusée} stopped {Recherche de pull requests arrêtée} other {Recherche de pull requests}}",
+  "4c10210a7c32e04a": "Ordre de relais des modèles",
+  "4e2f0b15e9a66fbd": "Lorsque le quota d’un modèle est épuisé, le premier modèle disponible de la liste reprend le fil en cours. Videz la liste pour désactiver le relais.",
+  "dbd1ed0e208d65bb": "Choisissez un environnement pour modifier son ordre de relais.",
+  "7703d0d4b0cf358c": "Ajouter un modèle",
+  "8b5da3f772f39375": "Déjà dans la liste de relais",
+  "293d125ab3c4331d": "utilisation quota limite secours relais fournisseur modèle priorité"
 }

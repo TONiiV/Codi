@@ -5869,5 +5869,11 @@
   "f8cfb0a4af931a49": "Favoriten",
   "47d674b1232b75b5": "{count, plural, =1 {Pull Requests gesucht} other {{count}-mal nach Pull Requests gesucht}}",
   "bd9130b2a7ca2500": "{count, plural, =1 {Versucht, nach Pull Requests zu suchen} other {{count}-mal versucht, nach Pull Requests zu suchen}}",
-  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Pull Requests werden gesucht} completed {Pull Requests gesucht} failed {Suche nach Pull Requests fehlgeschlagen} declined {Suche nach Pull Requests abgelehnt} stopped {Suche nach Pull Requests beendet} other {Pull Requests werden gesucht}}"
+  "f0dd2a6ab5be5bf0": "{status, select, inProgress {Pull Requests werden gesucht} completed {Pull Requests gesucht} failed {Suche nach Pull Requests fehlgeschlagen} declined {Suche nach Pull Requests abgelehnt} stopped {Suche nach Pull Requests beendet} other {Pull Requests werden gesucht}}",
+  "4c10210a7c32e04a": "Reihenfolge der Ersatzmodelle",
+  "4e2f0b15e9a66fbd": "Ist das Kontingent eines Modells erschöpft, übernimmt das erste verfügbare Modell in der Liste den aktuellen Thread. Eine leere Liste deaktiviert die Übergabe.",
+  "dbd1ed0e208d65bb": "Wähle eine Umgebung, um die Reihenfolge der Ersatzmodelle zu bearbeiten.",
+  "7703d0d4b0cf358c": "Modell hinzufügen",
+  "8101bb8e3c7427bf": "{name} nach oben verschieben",
+  "bdedd5c7764a77a0": "{name} nach unten verschieben"
 }

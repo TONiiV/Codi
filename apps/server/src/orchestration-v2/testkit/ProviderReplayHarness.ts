@@ -1,9 +1,12 @@
+import type { ProviderInstance } from "@t3tools/provider-core/server/driver";
 import * as OtelEnvironment from "@t3tools/shared/otelEnvironment";
 import { DEFAULT_SIGNAL_EXPORT } from "@t3tools/shared/observability";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import type {
   ManagedPolicyDocument,
+  ModelSelection,
+  ServerProvider,
   ProviderDriverKind,
   ProviderReplayTranscript,
 } from "@t3tools/contracts";
@@ -297,6 +300,8 @@ export function layerWithRegistry<Error>(
     readonly runContinuationWorker?: boolean;
     readonly recoverOnStartup?: boolean;
     readonly continueThreadsAfterServerUpdate?: boolean;
+    readonly usageLimitModelOrder?: readonly ModelSelection[];
+    readonly providerSnapshots?: readonly ServerProvider[];
     /** Lets a test hold a projection read open to order concurrent dispatches. */
     readonly wrapProjectionStore?: (
       store: ProjectionStore.ProjectionStoreV2Shape,
@@ -357,6 +362,7 @@ export function layerWithRegistry<Error>(
       ServerSettings.layerTest(
         {
           responseStreamingMode: "turn",
+          usageLimitModelOrder: options.usageLimitModelOrder ?? [],
           ...(options.continueThreadsAfterServerUpdate === undefined
             ? {}
             : { continueThreadsAfterServerUpdate: options.continueThreadsAfterServerUpdate }),
@@ -597,6 +603,18 @@ export function layerWithRegistry<Error>(
   const layerEffectExecutorProvided = EffectWorker.layerExecutor.pipe(
     Layer.provide(
       Layer.mergeAll(
+        Layer.mock(ProviderInstanceRegistry.ProviderInstanceRegistry)({
+          listInstances: Effect.succeed(
+            (options.providerSnapshots ?? []).map(
+              (snapshot) =>
+                ({
+                  enabled: snapshot.enabled,
+                  instanceId: snapshot.instanceId,
+                  snapshot: { getSnapshot: Effect.succeed(snapshot) },
+                }) as ProviderInstance,
+            ),
+          ),
+        }),
         layerRunFinalizationServiceProvided,
         layerCheckpointRollbackServiceProvided,
         layerProviderSessionManagerProvided,

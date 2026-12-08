@@ -6151,6 +6151,8 @@ describe("orchestration v2 provider switching", () => {
   // regression: #21314 a queued PR update must follow the provider that took over the thread
   it.live.each([
     ["automatic", "Claude"],
+    ["usage-limit relay", "Claude"],
+    ["usage-limit relay chain", "Claude"],
     ["queue.resume", "compatible Codex"],
     ["queue.resume", "broken compatible Codex"],
   ] as const)(
@@ -6170,6 +6172,9 @@ describe("orchestration v2 provider switching", () => {
             : CLAUDE_MODEL_SELECTION),
           options: [{ id: "reasoningEffort", value: "low" }],
         };
+        const relay = delivery.startsWith("usage-limit relay");
+        const chained = delivery === "usage-limit relay chain";
+        const middle = { ...selection, model: "limited-model" };
         const targetCapabilities = compatible
           ? {
               ...CodexProviderCapabilitiesV2,
@@ -6205,6 +6210,15 @@ describe("orchestration v2 provider switching", () => {
             capabilities: targetCapabilities,
             modelSelection: selection,
             responseByRunOrdinal: {},
+            ...(chained
+              ? {
+                  failedRunOrdinals: new Set([3]),
+                  failure: makeProviderFailure({
+                    message: "Model cap reached",
+                    class: "usage_limit",
+                  }),
+                }
+              : {}),
             capturedTurns,
             ...(broken
               ? { brokenRunOrdinals: new Set<number>(), nativeThreadGeneration: generation }
@@ -6305,7 +6319,7 @@ describe("orchestration v2 provider switching", () => {
 
           if (delivery === "automatic") {
             yield* dispatch("Take over the work", selection);
-          } else {
+          } else if (delivery === "queue.resume") {
             yield* orchestrator.dispatch({
               type: "thread.model-selection.set",
               commandId: CommandId.make("select"),
@@ -6330,7 +6344,18 @@ describe("orchestration v2 provider switching", () => {
           yield* worker.drain();
           const after = yield* orchestrator.getThreadProjection(threadId);
           const turns = yield* Ref.get(capturedTurns);
-          assert.lengthOf(turns, delivery === "automatic" ? 3 : 2);
+          assert.lengthOf(turns, chained ? 4 : delivery === "queue.resume" ? 2 : 3);
+          if (relay) {
+            assert.include(turns[1]!.text, "Original work");
+            const relays = after.runs.filter(
+              (run) => run.usageLimitContinuationOfRunId !== undefined,
+            );
+            assert.deepEqual(
+              relays.map((run) => run.modelSelection),
+              chained ? [middle, selection] : [selection],
+            );
+            assert.equal(relays[0]?.usageLimitContinuationOfRunId, active.id);
+          }
           const executed = turns.at(-1)!;
           assert.equal(executed.driver, compatible ? CODEX_DRIVER : CLAUDE_DRIVER);
           assert.include(executed.text, "Review the new PR comments");
@@ -6381,6 +6406,35 @@ describe("orchestration v2 provider switching", () => {
             ProviderReplayHarness.layerWithRegistry(
               { name: `pr-wake-${delivery}`, runtimePolicyOverride: { cwd } },
               layerRegistry,
+              relay
+                ? {
+                    usageLimitModelOrder: [
+                      CODEX_MODEL_SELECTION,
+                      ...(chained ? [middle] : []),
+                      selection,
+                    ],
+                    providerSnapshots: [
+                      {
+                        instanceId: selection.instanceId,
+                        driver: CLAUDE_DRIVER,
+                        enabled: true,
+                        installed: true,
+                        status: "ready",
+                        auth: { status: "authenticated" },
+                        models: [middle, selection].map(({ model }) => ({
+                          slug: model,
+                          name: model,
+                          capabilities: null,
+                          isCustom: false,
+                        })),
+                        version: null,
+                        checkedAt: "2026-01-01T00:00:00.000Z",
+                        slashCommands: [],
+                        skills: [],
+                      },
+                    ],
+                  }
+                : {},
             ),
           ),
         );
