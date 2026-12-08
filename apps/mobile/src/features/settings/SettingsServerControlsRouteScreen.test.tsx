@@ -71,6 +71,12 @@ vi.mock("../threads/thread-settings-options", () => ({
 }));
 vi.mock("../../components/ui/ScreenScrollView", () => ({ ScreenScrollView: Children }));
 vi.mock("../../components/ui/AppText", () => ({ AppText: Children }));
+vi.mock("../../state/entities", () => ({
+  useEnvironmentServerConfig: (id: string | null) =>
+    mocks.targets.find((target) => target.environmentId === id)?.serverConfig ?? null,
+}));
+vi.mock("../../components/ui/ControlPill", () => ({ ControlPill: Children }));
+vi.mock("../../components/ui/Menu", () => ({ Menu: Children }));
 vi.mock("../../components/ui/Button", () => ({
   Button: ({
     label,
@@ -153,6 +159,7 @@ function environment(environmentId: string, label: string) {
     label,
     connection: { phase: "connected" },
     serverConfig: {
+      providers: [],
       settings: {
         ...DEFAULT_SERVER_SETTINGS,
         defaultAutoPull: false,

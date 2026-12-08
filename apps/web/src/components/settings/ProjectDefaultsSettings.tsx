@@ -19,6 +19,7 @@ import { useEnvironmentProviders, useEnvironments } from "../../state/environmen
 import { firstManagedDenial } from "../../state/managedPolicy";
 import { EMPTY_SERVER_PROVIDERS } from "../../state/server";
 import { resolveEnvModeLabel, WORKTREE_SUBMODULES_LABELS } from "../BranchToolbar.logic";
+import { UsageLimitModelOrder } from "./UsageLimitModelOrder";
 import { ProviderModelPicker } from "../chat/ProviderModelPicker";
 import { runtimeModeConfig, runtimeModeOptions } from "../chat/runtimeModeConfig";
 import { PULL_REQUEST_MERGE_METHOD_LABELS } from "../pullRequest/pullRequestDetail.logic";
@@ -269,6 +270,33 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
     />
   );
 
+  const relayRow = !isProjectScope ? (
+    <SettingsRow
+      serverScoped
+      settingKeys={["usageLimitModelOrder"]}
+      {...searchableSetting("usage-limit-model-order")}
+      description={gt(
+        "When a model runs out of usage, continue the current thread with the first available model in this list. An empty list turns relay off.",
+      )}
+      control={
+        targets.length !== 1 ? (
+          <span>{gt("Choose one environment to edit its relay order.")}</span>
+        ) : (
+          <UsageLimitModelOrder
+            order={settings.usageLimitModelOrder}
+            onChange={(usageLimitModelOrder) => updateSettings({ usageLimitModelOrder })}
+            selection={selection}
+            picker={{
+              environmentId: representative?.environmentId ?? null,
+              instanceEntries: entries,
+              modelOptionsByInstance: modelOptions,
+              getModelDisabledReason: modelDisabledReason,
+            }}
+          />
+        )
+      }
+    />
+  ) : null;
   const fallbackRow = !isProjectScope ? (
     <SettingsRow
       serverScoped
@@ -359,12 +387,14 @@ export function ProjectDefaultsSettings({ category }: { category: ProjectSetting
         <>
           {modelRow}
           {fallbackRow}
+          {relayRow}
           {workspaceRow}
         </>
       ) : category === "general" ? (
         <>
           {modelRow}
           {fallbackRow}
+          {relayRow}
           <SettingsRow
             serverScoped
             settingKeys={["defaultRuntimeMode"]}

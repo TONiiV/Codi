@@ -26,6 +26,7 @@ import {
   paceRemainingPercent,
   usesChatGptSharing,
   resolveNewThreadModelSelection,
+  nextUsageLimitModel,
 } from "./usageLimits.ts";
 import { collectLimitNotices } from "./usageLimitsCopy.ts";
 
@@ -77,6 +78,49 @@ describe("new thread model fallback", () => {
     providers: [limited, available],
     now,
   };
+  it("relays to the first available model that has not already failed this task", () => {
+    const another = { ...fallback, model: "another" };
+    const settings = {
+      ...DEFAULT_SERVER_SETTINGS,
+      providerInstances: {
+        [fallback.instanceId]: {
+          driver: available.driver,
+          enabled: true,
+          config: { customModels: [another.model] },
+        },
+      },
+      usageLimitModelOrder: [selection, fallback, another],
+    };
+    const providers = [
+      {
+        ...limited,
+        models: [
+          { slug: selection.model, name: selection.model, isCustom: false, capabilities: null },
+        ],
+      },
+      {
+        ...available,
+        models: [fallback].map(({ model }) => ({
+          slug: model,
+          name: model,
+          isCustom: false,
+          capabilities: null,
+        })),
+      },
+    ];
+    const choose = (tried: (typeof selection)[]) =>
+      nextUsageLimitModel({
+        tried,
+        settings,
+        providers,
+        now,
+        projectId: null,
+        runtimeMode: "full-access",
+      });
+    expect(choose([])).toEqual(fallback);
+    expect(choose([fallback])).toEqual(another);
+    expect(choose([another, fallback])).toBeUndefined();
+  });
   it.each([
     ["exhausted default", {}, fallback],
     ["explicit selection", { explicitSelection: selection }, selection],

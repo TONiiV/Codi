@@ -1,4 +1,12 @@
-import { CommandId, type RunId } from "@t3tools/contracts";
+import {
+  CommandId,
+  MessageId,
+  type ModelSelection,
+  type ThreadId,
+  type RunId,
+} from "@t3tools/contracts";
+import { nextUsageLimitModel } from "@t3tools/shared/usageLimits";
+import * as ProviderInstanceRegistry from "../provider/ProviderInstanceRegistry.ts";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
 import * as DateTime from "effect/DateTime";
@@ -106,6 +114,7 @@ export const layerExecutor: Layer.Layer<
   | ProjectionStore.ProjectionStoreV2
   | ProjectionMaintenance.ProjectionMaintenanceV2
   | ServerSettings.ServerSettingsService
+  | ProviderInstanceRegistry.ProviderInstanceRegistry
 > = Layer.effect(
   OrchestrationEffectExecutorV2,
   Effect.gen(function* () {
@@ -122,6 +131,63 @@ export const layerExecutor: Layer.Layer<
     const projectionStore = yield* ProjectionStore.ProjectionStoreV2;
     const projectionMaintenance = yield* ProjectionMaintenance.ProjectionMaintenanceV2;
     const settings = yield* ServerSettings.ServerSettingsService;
+    const registry = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
+    const relayLimitedRun = Effect.fn("UsageLimit.relay")(function* (
+      threadId: ThreadId,
+      runId: RunId,
+      commandId: CommandId,
+    ) {
+      const preferences = yield* settings.getSettings;
+      if (!preferences.usageLimitModelOrder.length) return;
+      const thread = yield* projectionStore.getThread(threadId);
+      const tried: ModelSelection[] = [];
+      let source = yield* projectionStore.getRun(threadId, runId);
+      if (source?.status !== "failed") return;
+      while (source) {
+        const used: ModelSelection = source.modelSelection;
+        tried.push(used);
+        if (!source.usageLimitContinuationOfRunId) break;
+        source = yield* projectionStore.getRun(threadId, source.usageLimitContinuationOfRunId);
+        // A reset-time retry starts a fresh allowance window on the same model.
+        if (
+          source?.modelSelection.instanceId === used.instanceId &&
+          source.modelSelection.model === used.model
+        )
+          break;
+      }
+      const modelSelection = nextUsageLimitModel({
+        settings: preferences,
+        tried,
+        providers: yield* Effect.forEach(
+          (yield* registry.listInstances).filter(
+            (instance) =>
+              instance.enabled &&
+              preferences.usageLimitModelOrder.some(
+                (pick) => pick.instanceId === instance.instanceId,
+              ),
+          ),
+          (instance) => instance.snapshot.getSnapshot,
+        ),
+        projectId: thread.projectId,
+        runtimeMode: thread.runtimeMode,
+        managedPolicy: settings.managedPolicy,
+        now: DateTime.toEpochMillis(yield* DateTime.now),
+      });
+      if (!modelSelection) return;
+      yield* threads.dispatch({
+        type: "message.dispatch",
+        threadId,
+        commandId,
+        messageId: MessageId.make(commandId),
+        usageLimitContinuationOfRunId: runId,
+        modelSelection,
+        text: "Continue where you left off.",
+        attachments: [],
+        dispatchMode: { type: "start_immediately" },
+        createdBy: "agent",
+        creationSource: "server",
+      });
+    });
     const startRun = (
       effect: EffectOutbox.OrchestrationEffectV2,
       runId: RunId,
@@ -163,6 +229,17 @@ export const layerExecutor: Layer.Layer<
       execute: Effect.fn("OrchestrationEffectExecutorV2.execute")(function (effect, options) {
         const willRetry = options?.willRetry ?? false;
         switch (effect.request.type) {
+          case "usage-limit.relay":
+            return relayLimitedRun(effect.threadId, effect.request.runId, effect.commandId).pipe(
+              Effect.mapError(
+                (cause) =>
+                  new OrchestrationEffectExecutionError({
+                    effectId: effect.id,
+                    effectType: effect.request.type,
+                    cause,
+                  }),
+              ),
+            );
           case "provider-runtime.continue": {
             const sourceRunId = effect.request.sourceRunId;
             return continueRestartedRun({

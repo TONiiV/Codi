@@ -17,6 +17,8 @@ import {
   useRef,
   useState,
 } from "react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Popover, PopoverPopup, PopoverTrigger } from "../ui/popover";
 import { cn } from "~/lib/utils";
@@ -324,9 +326,31 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
             docked,
             onFocusEffort: () => void focusEffort("any"),
             // Inside the fixed height, so switching to or from a ChatGPT plan never resizes it.
-            ...(props.selectedModels === undefined
-              ? { listFooter: <ChatGptSharingControl provider={activeEntry?.snapshot ?? null} /> }
-              : {}),
+            listFooter: (
+              <>
+                {props.selectedModels === undefined && (
+                  <ChatGptSharingControl provider={activeEntry?.snapshot ?? null} />
+                )}
+                {props.isComposerOwned && props.environmentId && (
+                  <div className="shrink-0 border-t border-border/70 px-2 py-1">
+                    <Button
+                      size="xs"
+                      variant="ghost-muted"
+                      onClick={() => setIsMenuOpen(false)}
+                      render={
+                        <Link
+                          to="/settings/threads"
+                          search={{ machine: props.environmentId }}
+                          hash="usage-limit-model-order"
+                        />
+                      }
+                    >
+                      {gt("Model relay order")}
+                    </Button>
+                  </div>
+                )}
+              </>
+            ),
           }
         : {})}
     />

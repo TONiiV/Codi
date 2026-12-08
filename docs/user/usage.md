@@ -42,6 +42,13 @@ Usage aggregates history across Codex, Claude Code, Grok Build, OpenCode, Antigr
   - Pure API-key accounts generally do not report subscription limits.
 - **Mobile widget**: Add the **Subscription usage** widget on iOS or Android to monitor Codex and Claude quotas from your home screen.
 
+To continue work when the current model runs out of usage, open **Settings → Threads → Model relay order**
+and select an environment. On web and desktop you can also open this setting from the composer’s model picker.
+Add the provider accounts and models you want to use, in priority order.
+Codi continues in the same thread with the first available model and skips models that already hit a
+limit on this task. If the list is exhausted, your usual limit-reset settings apply. Remove all entries
+to turn off relay.
+
 ## Connect a CLIProxyAPI hub
 
 Open **Settings → Providers → Usage providers → Add hub**, choose the environment, and enter the hub URL and management key. Pools Codex, Claude, and Grok accounts under **Usage → Limits** (including Codex **Use reset**). Configure the provider's endpoint to the same URL if you want threads to display that hub's limits.

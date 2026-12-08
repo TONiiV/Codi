@@ -77,6 +77,18 @@ describe("fallbackTextGenerationModelSelection", () => {
       applyServerSettingsPatch(settings, { fallbackModelSelection: null }).fallbackModelSelection,
     ).toBeNull();
   });
+  it("saves the relay models in order and clears the whole list", () => {
+    const first = { instanceId: ProviderInstanceId.make("codex"), model: "primary" };
+    const second = { instanceId: ProviderInstanceId.make("claudeAgent"), model: "backup" };
+    const initial = applyServerSettingsPatch(DEFAULT_SERVER_SETTINGS, {
+      usageLimitModelOrder: [first, second],
+    });
+    const reordered = applyServerSettingsPatch(initial, { usageLimitModelOrder: [second, first] });
+    expect(reordered.usageLimitModelOrder).toEqual([second, first]);
+    expect(
+      applyServerSettingsPatch(reordered, { usageLimitModelOrder: [] }).usageLimitModelOrder,
+    ).toEqual([]);
+  });
   it.each(["claude_work", "opencode"])("uses the configured driver's text model for %s", (id) => {
     const configured = ProviderInstanceId.make(id);
     const providerInstances = {

@@ -7561,15 +7561,43 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       const failure = latestRootProviderFailure(run, projection.turnItems);
       const recovery = projection.thread.limitRecovery;
       const now = yield* DateTime.now;
+      const relayTarget =
+        command.creationSource === "server" && command.createdBy === "agent"
+          ? command.modelSelection
+          : undefined;
+      const parentId =
+        relayTarget && projection.thread.lineage.relationshipToParent === "subagent"
+          ? projection.thread.lineage.parentThreadId
+          : null;
+      const parent = parentId
+        ? yield* projectionStore.getThread(parentId).pipe(mapDispatchError(command))
+        : null;
+      const eligible =
+        relayTarget !== undefined
+          ? run !== null &&
+            modelSelectionsEqual(projection.thread.modelSelection, run.modelSelection) &&
+            command.dispatchMode.type === "start_immediately" &&
+            (!parent ||
+              (parent.archivedAt === null &&
+                parent.deletedAt === null &&
+                parent.settledOverride !== "settled")) &&
+            recovery?.runId !== run.id &&
+            !(yield* stopReachedRun(command, command.threadId, run.id)) &&
+            (yield* serverSettings.getSettings.pipe(
+              mapDispatchError(command),
+            )).usageLimitModelOrder.some((selection) =>
+              modelSelectionsEqual(selection, relayTarget),
+            )
+          : recovery?.autoResume &&
+            recovery.requestId === command.usageLimitRecoveryRequestId &&
+            recovery.runId === run?.id &&
+            recovery.resetAt === failure?.resetAt &&
+            Date.parse(recovery.resetAt) <= DateTime.toEpochMillis(now);
       if (
         run?.id !== command.usageLimitContinuationOfRunId ||
         failure?.class !== "usage_limit" ||
         threadShellFromProjection(projection).lastErrorClass !== "usage_limit" ||
-        !recovery?.autoResume ||
-        recovery.requestId !== command.usageLimitRecoveryRequestId ||
-        recovery.runId !== run.id ||
-        recovery.resetAt !== failure.resetAt ||
-        Date.parse(recovery.resetAt) > DateTime.toEpochMillis(now) ||
+        !eligible ||
         projection.thread.archivedAt !== null ||
         projection.thread.deletedAt !== null ||
         projection.thread.settledOverride === "settled" ||
@@ -14092,6 +14120,12 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
       const failure = latestRootProviderFailure(latest, turnItems);
       if (
         failure?.class === "usage_limit" &&
+        (yield* pendingUsageLimitRelay(latest.id).pipe(mapDispatchError(input.command)))
+      ) {
+        yield* markStoppedRun({ ...input, thread, run: latest });
+      }
+      if (
+        failure?.class === "usage_limit" &&
         failure.resetAt != null &&
         Number.isFinite(Date.parse(failure.resetAt)) &&
         (recovery?.runId !== latest.id || recovery.resetAt !== failure.resetAt)
@@ -15556,6 +15590,15 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
         : undefined;
     },
   );
+
+  const pendingUsageLimitRelay = (runId: RunId) =>
+    effectOutbox
+      .get(`effect:usage-limit.relay:${runId}`)
+      .pipe(
+        Effect.map(
+          Option.exists((effect) => effect.status === "pending" || effect.status === "running"),
+        ),
+      );
 
   const awaitsRestartContinuation = (run: OrchestrationV2Run) =>
     effectOutbox
@@ -18016,13 +18059,18 @@ const makeOrchestrator = Effect.fn("orchestrationV2.Orchestrator.layer")(functio
                 (cause) => new OrchestratorProjectionError({ threadId: input.threadId, cause }),
               ),
             );
+          const command = { type: "thread.metadata.update", ...input } as const;
+          // Let the immediate relay finish before scheduling a reset-time recovery for this run.
+          if (
+            yield* pendingUsageLimitRelay(input.limitRecovery.runId).pipe(mapDispatchError(command))
+          )
+            return;
           // Stop or an explicit recovery choice can commit after the sweep reads its candidate.
           if (
             thread.limitRecovery?.runId === input.limitRecovery.runId &&
             thread.limitRecovery.resetAt === input.limitRecovery.resetAt
           )
             return;
-          const command = { type: "thread.metadata.update", ...input } as const;
           // A Stop that reached the run before its limit failure landed had nothing to disarm.
           const stopped = yield* stopReachedRun(command, input.threadId, input.limitRecovery.runId);
           yield* dispatchWithReceiptEffect(

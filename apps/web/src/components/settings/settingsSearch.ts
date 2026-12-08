@@ -330,6 +330,14 @@ export const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("new thread project provider reasoning effort")],
   },
   {
+    id: "usage-limit-model-order",
+    title: msg("Model relay order"),
+    to: "/settings/threads",
+    scope: "environment-defaults",
+    searchTerms: [msg("usage quota limit fallback handoff provider model priority")],
+    environmentOnly: true,
+  },
+  {
     id: "fallback-model",
     title: msg("Fallback model"),
     to: "/settings/threads",

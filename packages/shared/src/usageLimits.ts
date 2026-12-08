@@ -1,6 +1,9 @@
 import {
   type EnvironmentId,
   type ModelSelection,
+  type RuntimeMode,
+  type ManagedPolicySummary,
+  isManagedDriverAllowed,
   type ServerSettings,
   type ProjectId,
   resolveProjectProviderInstanceEnabled,
@@ -20,6 +23,7 @@ import {
 
 import * as DateTime from "effect/DateTime";
 
+import { readCustomModelEntries } from "./model.ts";
 import { isLocalLoopbackHost, isWildcardHost } from "./hostClassification.ts";
 
 const MINUTE = 60_000;
@@ -62,6 +66,43 @@ export function exhaustedUsageWindow(
     default:
       return exhausted[0];
   }
+}
+
+export function nextUsageLimitModel(input: {
+  readonly tried: readonly ModelSelection[];
+  readonly settings: ServerSettings;
+  readonly providers: readonly ServerProvider[];
+  readonly projectId: ProjectId | null;
+  readonly managedPolicy?: ManagedPolicySummary | undefined;
+  readonly runtimeMode: RuntimeMode;
+  readonly now: number;
+}) {
+  return input.settings.usageLimitModelOrder.find(({ instanceId, model }) => {
+    if (input.tried.some((pick) => pick.instanceId === instanceId && pick.model === model))
+      return false;
+    const provider = input.providers.find((entry) => entry.instanceId === instanceId);
+    const config = input.settings.providerInstances[instanceId]?.config as
+      | { customModels?: unknown }
+      | undefined;
+    return (
+      provider?.enabled &&
+      provider.installed &&
+      provider.status !== "error" &&
+      provider.auth.status !== "unauthenticated" &&
+      isProviderAvailable(provider) &&
+      isManagedDriverAllowed(input.managedPolicy, provider.driver) &&
+      resolveProjectProviderInstanceEnabled(input.settings, input.projectId, instanceId) &&
+      (!provider.supportedRuntimeModes ||
+        provider.supportedRuntimeModes.includes(input.runtimeMode)) &&
+      (provider.models.some((candidate) => candidate.slug === model) ||
+        (provider.driver !== "antigravity" &&
+          readCustomModelEntries(config?.customModels).some(
+            (candidate) => candidate.slug === model,
+          ))) &&
+      !provider.updateRequiredModels?.some((candidate) => candidate.slug === model) &&
+      !exhaustedUsageWindow(provider, input.now, model)
+    );
+  });
 }
 
 export function resolveNewThreadModelSelection(input: {
