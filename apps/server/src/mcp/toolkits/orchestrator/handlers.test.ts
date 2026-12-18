@@ -40,6 +40,7 @@ import * as PeerForwarding from "../../../peer/PeerForwarding.ts";
 import * as RemoteDelegation from "../../../peer/RemoteDelegation.ts";
 import * as GitManager from "../../../git/GitManager.ts";
 import * as ProviderRegistry from "../../../provider/ProviderRegistry.ts";
+import * as PullRequestSyncReactor from "../../../orchestration-v2/PullRequestSyncReactor.ts";
 import * as PullRequestReviewGuideService from "../../../pullRequest/PullRequestReviewGuideService.ts";
 import * as PullRequestService from "../../../pullRequest/PullRequestService.ts";
 import * as PullRequestWatchService from "../../../pullRequest/PullRequestWatchService.ts";
@@ -143,6 +144,7 @@ const layer = (opened: Array<string>) =>
         Layer.mock(PullRequestService.PullRequestService)({}),
         Layer.mock(GitManager.GitManager)({}),
         Layer.mock(PullRequestReviewGuideService.PullRequestReviewGuideService)({}),
+        Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
         Layer.mock(PullRequestWatchService.PullRequestWatchService)({
           setWatching: ({ threadId }) =>
             Effect.sync(() => opened.push("watch_pull_request")).pipe(
