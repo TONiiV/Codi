@@ -1,3 +1,4 @@
+import { formatFilePathForClipboard } from "@t3tools/client-runtime/media-actions";
 import { useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
@@ -445,7 +446,8 @@ export function TelescopePanel(props: {
               projectId === undefined
                 ? undefined
                 : readProject(scopeProjectRef(environmentId, projectId))?.workspaceRoot;
-            if (root !== undefined) copyFilePathToClipboard(relativePath, root, m);
+            if (root !== undefined)
+              copyFilePathToClipboard(formatFilePathForClipboard(relativePath, root), m);
           }}
           onAddBrowser={() => actions.createBrowserSurface()}
           onAddBrowserInProfile={actions.createBrowserSurfaceStable}

@@ -90,18 +90,7 @@ export function needsDeviceSetup(
     : !serverSettings?.enableDeviceSupport || !serverSettings.deviceOnboardingCompleted;
 }
 
-/**
- * Opening, closing, and arranging the right panel's surfaces: browser, diff, files, pull
- * requests, device, and terminal tabs.
- */
-export function copyFilePathToClipboard(
-  relativePath: string,
-  cwd: string | null | undefined,
-  m: ReturnType<typeof useMessages>,
-) {
-  const clipboardPath = formatFilePathForClipboard(
-    cwd ? resolveWorkspaceFilePath(relativePath, cwd) : relativePath,
-  );
+export function copyFilePathToClipboard(clipboardPath: string, m: ReturnType<typeof useMessages>) {
   void writeTextToClipboard(clipboardPath).then(undefined, (error) => {
     toastManager.add(
       stackedThreadToast({
@@ -113,6 +102,10 @@ export function copyFilePathToClipboard(
   });
 }
 
+/**
+ * Opening, closing, and arranging the right panel's surfaces: browser, diff, files, pull
+ * requests, device, and terminal tabs.
+ */
 export function useRightPanelActions(input: RightPanelActionsInput) {
   const m = useMessages();
   const {
@@ -345,8 +338,13 @@ export function useRightPanelActions(input: RightPanelActionsInput) {
       useRightPanelStore.getState().moveSurfaces(activeThreadRef, surfaceIds, targetId);
   };
   const moveRightPanelSurfacesStable = useStableCallback(moveRightPanelSurfaces);
-  const copyRightPanelFilePath = (relativePath: string) =>
-    copyFilePathToClipboard(relativePath, gitCwd ?? activeProjectCwd, m);
+  const copyRightPanelFilePath = (relativePath: string) => {
+    const cwd = gitCwd ?? activeProjectCwd;
+    const clipboardPath = formatFilePathForClipboard(
+      cwd ? resolveWorkspaceFilePath(relativePath, cwd) : relativePath,
+    );
+    copyFilePathToClipboard(clipboardPath, m);
+  };
   const copyRightPanelFilePathStable = useStableCallback(copyRightPanelFilePath);
   const addPullRequestSurface = () => {
     if (!supportsPullRequests || activeThreadRef === null || pullRequestPanelTarget === null)

@@ -131,9 +131,10 @@ export function useOpenChangeRequestLink(
       });
       if (target === null) return false;
       // A panel without pull request tabs, Telescope's, opens the link in its Browser.
-      if (resolvedPanelRef && !rightPanelOffers(resolvedPanelRef, "pull-request")) {
-        if (!canOpenLinksInApp(resolvedPanelRef)) return false;
-        void openUrlInPreview({ threadRef: resolvedPanelRef, url: targetUrl, openPreview });
+      const previewRef = panelRef ?? clickedThreadRef;
+      if (previewRef && !rightPanelOffers(previewRef, "pull-request")) {
+        if (!canOpenLinksInApp(previewRef)) return false;
+        void openUrlInPreview({ threadRef: previewRef, url: targetUrl, openPreview });
         return true;
       }
       const { project, repository, number, host } = target;
