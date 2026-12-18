@@ -339,7 +339,12 @@ const make = Effect.gen(function* () {
     for (const key of [...TASK_FIELDS, "leaseId"]) if (merged[key] === null) delete merged[key];
     const next = yield* decodeTask(merged).pipe(
       Effect.mapError(
-        () => new Telescope.WorkspaceError({ reason: "conflict", message: "Invalid task fields." }),
+        (cause) =>
+          new Telescope.WorkspaceError({
+            reason: "conflict",
+            message: "Invalid task fields.",
+            cause,
+          }),
       ),
     );
     const row = (item: Readonly<Record<string, unknown>>) =>

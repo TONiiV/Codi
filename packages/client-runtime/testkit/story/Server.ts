@@ -338,9 +338,9 @@ const makeUsageSummary = (
   price: number,
   overrides: Partial<UsageSummary> = {},
 ): UsageSummary => ({
-  contractVersion: USAGE_CONTRACT_VERSION,
   readAt: "2026-09-04T12:00:00Z",
   ...input,
+  contractVersion: USAGE_CONTRACT_VERSION,
   buckets: [
     {
       day: input.sinceDay,
@@ -441,6 +441,7 @@ export const Server = {
       sinceDay: UsageDay.make("2026-09-01"),
       untilDay: UsageDay.make("2026-09-04"),
       timeZone: "UTC",
+      contractVersion: USAGE_CONTRACT_VERSION,
       ...overrides,
     };
   },

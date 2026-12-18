@@ -131,7 +131,7 @@ export function TelescopeSidebar({
         </SidebarContent>
       </div>
       <TelescopeAccountFooter />
-      <SidebarChromeFooter />
+      <SidebarChromeFooter isElectron={isElectron} />
     </>
   );
 }

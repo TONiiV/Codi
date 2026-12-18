@@ -1,18 +1,17 @@
 import * as HostProcess from "@t3tools/shared/HostProcess";
 import { resolveSelfInvocation, type SelfInvocation } from "@t3tools/shared/nodeRuntime";
 import { ProviderDriverKind } from "@t3tools/contracts";
-import { DeepSeekSettings } from "../settings.ts";
+import type { DeepSeekSettings } from "../settings.ts";
 import type * as SecureRandom from "effect/crypto/SecureRandom";
 import * as Effect from "effect/Effect";
 import type * as FileSystem from "effect/FileSystem";
 import type * as Path from "effect/Path";
-import * as Schema from "effect/Schema";
 import type * as ChildProcessSpawner from "effect/process/ChildProcessSpawner";
 
 import {
-  AcpProviderCapabilitiesV2,
-  makeAcpAdapterV2,
-  type AcpAdapterV2Flavor,
+  AcpProviderCapabilities,
+  makeAcpAdapter,
+  type AcpAdapterFlavor,
 } from "@t3tools/provider-acp/server/adapter";
 import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/nativeLogging";
 import { findModelConfigOption } from "@t3tools/provider-acp/server/runtimeModel";
@@ -32,24 +31,23 @@ import { DEEPSEEK_DEFAULT_MODEL } from "./status.ts";
 
 const DEEPSEEK_PROVIDER = ProviderDriverKind.make("deepseek");
 const DEEPSEEK_MODEL_CONFIG_ID = "model";
-const DEFAULT_DEEPSEEK_SETTINGS = Schema.decodeSync(DeepSeekSettings)({});
 
 function deepSeekModelConfigValue(model: string): string {
   return JSON.stringify(["deepseek-official", model]);
 }
 
 export interface DeepSeekAdapterV2Options {
-  readonly instanceId: Parameters<typeof makeAcpAdapterV2>[0]["instanceId"];
+  readonly instanceId: Parameters<typeof makeAcpAdapter>[0]["instanceId"];
   readonly settings: DeepSeekSettings;
   readonly environment: NodeJS.ProcessEnv;
   readonly selfInvocation: SelfInvocation;
-  readonly nativeLogging?: Parameters<typeof makeAcpAdapterV2>[0]["nativeLogging"];
+  readonly nativeLogging?: Parameters<typeof makeAcpAdapter>[0]["nativeLogging"];
 }
 
 export const applyDeepSeekModel = Effect.fn("DeepSeekAdapterV2.applyModelSelection")(function* ({
   runtime,
   modelSelection,
-}: Parameters<NonNullable<AcpAdapterV2Flavor["applyModelSelection"]>>[0]) {
+}: Parameters<NonNullable<AcpAdapterFlavor["applyModelSelection"]>>[0]) {
   const requested = modelSelection.model.trim();
   const model =
     requested.length === 0 || requested === "default" ? DEEPSEEK_DEFAULT_MODEL : requested;
@@ -61,11 +59,11 @@ export const applyDeepSeekModel = Effect.fn("DeepSeekAdapterV2.applyModelSelecti
   return model;
 });
 
-function makeDeepSeekAcpAdapterFlavor(options: DeepSeekAdapterV2Options): AcpAdapterV2Flavor {
+function makeDeepSeekAcpAdapterFlavor(options: DeepSeekAdapterV2Options): AcpAdapterFlavor {
   return {
     driver: DEEPSEEK_PROVIDER,
     runtimeHarness: "DeepSeek",
-    capabilities: AcpProviderCapabilitiesV2,
+    capabilities: AcpProviderCapabilities,
     makeRuntime: ({ runtimePolicy, processEnvironment, ...runtimeInput }) =>
       makeDeepSeekAcpRuntime({
         ...runtimeInput,
@@ -81,7 +79,7 @@ function makeDeepSeekAcpAdapterFlavor(options: DeepSeekAdapterV2Options): AcpAda
 const makeDeepSeekAdapterV2 = Effect.fn("makeDeepSeekAdapterV2")(function* (
   options: DeepSeekAdapterV2Options,
 ) {
-  return yield* makeAcpAdapterV2({
+  return yield* makeAcpAdapter({
     instanceId: options.instanceId,
     flavor: makeDeepSeekAcpAdapterFlavor(options),
     selfInvocation: options.selfInvocation,
@@ -103,9 +101,6 @@ export const makeDeepSeekAdapterV2Driver = (): ProviderAdapterDriver<
   DeepSeekSettings,
   DeepSeekAdapterV2DriverEnv
 > => ({
-  driverKind: DEEPSEEK_PROVIDER,
-  configSchema: DeepSeekSettings,
-  defaultConfig: (): DeepSeekSettings => DEFAULT_DEEPSEEK_SETTINGS,
   create: Effect.fn("DeepSeekAdapterV2Driver.create")(
     function* (input: ProviderAdapterDriverCreateInput<DeepSeekSettings>) {
       const hostEnvironment = yield* HostProcess.Environment;

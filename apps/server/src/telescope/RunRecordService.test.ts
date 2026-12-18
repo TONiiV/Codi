@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - Effect's FileSystem has no lutimes, which the symlink rows need.
+// oxlint-disable effecttsgo/node-builtin-import -- Effect's FileSystem has no lutimes, which the symlink rows need.
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import { assert, it } from "@effect/vitest";

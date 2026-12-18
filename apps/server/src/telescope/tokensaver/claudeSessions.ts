@@ -1,5 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off
-// Transcripts reach hundreds of MB; node:readline streams them a line at a time.
+// oxlint-disable effecttsgo/node-builtin-import -- Transcripts reach hundreds of MB; node:readline streams them a line at a time.
 import * as NodeFS from "node:fs";
 import * as NodeReadline from "node:readline";
 

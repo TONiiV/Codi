@@ -33,14 +33,14 @@ import * as McpToolAccess from "../mcp/McpToolAccess.ts";
 import { MemoryToolkit } from "../mcp/toolkits/memory/tools.ts";
 import * as TelescopeHandlers from "../mcp/toolkits/telescope/handlers.ts";
 import { TelescopeToolkit } from "../mcp/toolkits/telescope/tools.ts";
-import { CodexProviderCapabilitiesV2 } from "../orchestration-v2/Adapters/CodexAdapterV2.ts";
+import { CodexProviderCapabilities } from "../orchestration-v2/Adapters/CodexAdapterSupport.ts";
 import * as CommandReceiptStore from "../orchestration-v2/CommandReceiptStore.ts";
 import * as EffectOutbox from "../orchestration-v2/EffectOutbox.ts";
 import * as EventStore from "../orchestration-v2/EventStore.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
-import * as ProviderReplayHarness from "../orchestration-v2/testkit/ProviderReplayHarness.ts";
+import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as ManagedProjectFolders from "../project/ManagedProjectFolders.ts";
@@ -98,12 +98,12 @@ const byAgentDefault: Telescope.RoutingResolution = {
 /** A provider whose session start records the thread's open Telescope run, as tools/list would. */
 const makeHarness = Effect.gen(function* () {
   const cwd = yield* checkpointWorkspace("telescope-worker-dispatch");
-  const events = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2Event>();
+  const events = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterEvent>();
   const sessions = yield* Queue.unbounded<{
     readonly threadId: ThreadId;
     readonly onBehalfOf?: string;
   }>();
-  const started = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2TurnInput>();
+  const started = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterTurnInput>();
   const finished = yield* Queue.unbounded<Telescope.AgentRun>();
   const route = yield* Ref.make(byAgentDefault);
   // Runs after each delegation start and run finish, and before each thread create and send.
@@ -115,10 +115,10 @@ const makeHarness = Effect.gen(function* () {
   const record = (entry: string, threadId: ThreadId) =>
     Ref.update(log, (calls) => [...calls, `${entry}:${threadId}`]);
   const db = yield* Deferred.make<TelescopeDb.TelescopeDb["Service"]>();
-  const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
+  const adapter: ProviderAdapter.ProviderAdapter["Service"] = {
     instanceId,
     driver,
-    getCapabilities: () => Effect.succeed(CodexProviderCapabilitiesV2),
+    getCapabilities: () => Effect.succeed(CodexProviderCapabilities),
     planSelectionTransition: () => Effect.succeed({ type: "apply_on_next_turn" }),
     openSession: (input) =>
       Effect.gen(function* () {
@@ -134,7 +134,7 @@ const makeHarness = Effect.gen(function* () {
             status: "ready",
             cwd,
             model: selection.model,
-            capabilities: CodexProviderCapabilitiesV2,
+            capabilities: CodexProviderCapabilities,
             createdAt: now,
             updatedAt: now,
             lastError: null,
@@ -181,7 +181,7 @@ const makeHarness = Effect.gen(function* () {
         };
       }),
   };
-  const complete = (turn: ProviderAdapter.ProviderAdapterV2TurnInput) =>
+  const complete = (turn: ProviderAdapter.ProviderAdapterTurnInput) =>
     Effect.gen(function* () {
       const now = yield* DateTime.now;
       const id = ProviderTurnId.make(`provider-turn:${turn.attemptId}`);

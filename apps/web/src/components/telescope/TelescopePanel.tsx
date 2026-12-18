@@ -21,7 +21,6 @@ import {
   useState,
 } from "react";
 
-import { previewRuntimeTabId } from "../../browser/previewRuntimeTabId";
 import { isCommandPaletteOpen } from "../../commandPaletteBus";
 import { ComposerHandleContext } from "../../composerHandleContext";
 import { DraftId } from "../../composerDraftStore";
@@ -31,7 +30,7 @@ import { useRightPanelSurfaceClose } from "../../hooks/useRightPanelSurfaceClose
 import { useStableCallback } from "../../hooks/useStableCallback";
 import { resolveShortcutCommand, shortcutLabelForCommand } from "../../keybindings";
 import { usePanelAnimationSettings, usePanelPresence } from "../../panelAnimations";
-import { isPreviewSupportedInRuntime, useThreadPreviewState } from "../../previewStateStore";
+import { isPreviewSupportedInRuntime } from "../../previewStateStore";
 import { RIGHT_PANEL_INLINE_LAYOUT_MEDIA_QUERY } from "../../rightPanelLayout";
 import {
   fileSurfaceId,
@@ -44,7 +43,6 @@ import {
   useRightPanelStore,
   withPendingFile,
 } from "../../rightPanelStore";
-import { useDeviceState } from "../../state/device";
 import {
   readProject,
   useEnvironmentSupportsServerBrowser,
@@ -194,7 +192,9 @@ function FileTab(props: {
           availableEditors,
           pendingSurfaceIds: props.pendingSurfaceIds,
           onOpenFile: (relativePath) =>
-            useRightPanelStore.getState().openFile(panelRef, relativePath, undefined, undefined, projectId),
+            useRightPanelStore
+              .getState()
+              .openFile(panelRef, relativePath, undefined, undefined, projectId),
           onPendingChange,
         }}
       />
@@ -243,7 +243,6 @@ export function TelescopePanel(props: {
     scopedThreadKey(panelRef),
     durationMs,
   );
-  const previewState = useThreadPreviewState(panelRef);
   const activeTaskId = activeSurface?.kind === "task" ? activeSurface.taskId : null;
   const workspaceId = workspace?.id ?? null;
   // The project Files follows: the active task tab's, else the last task looked at while the
@@ -316,9 +315,8 @@ export function TelescopePanel(props: {
     activeThreadRef: panelRef,
     activeProject: null,
     activeRightPanelSurface: activeSurface,
-    activePreviewState: previewState,
-    deviceState: useDeviceState(null).state,
-    deviceStateLoaded: false,
+    serverSettings: null,
+    subagentsSurfaceAvailable: false,
     pullRequestPanelTarget: null,
     threadPanelPresentation: "inline",
     isServerThread: false,
@@ -433,11 +431,7 @@ export function TelescopePanel(props: {
           environmentId={environmentId}
           activeSurfaceId={active?.id ?? null}
           pendingSurfaceIds={pendingFiles}
-          previewSessions={previewState.sessions}
-          desktopByTabId={previewState.desktopByTabId}
-          previewRuntimeTabId={(tabId) =>
-            previewRuntimeTabId(panelRef, previewState.serverEpoch, tabId)
-          }
+          threadRef={panelRef}
           terminalLabelsById={NO_TERMINALS}
           onActivate={actions.activateRightPanelSurfaceStable}
           onCloseSurface={closers.closeSurface}

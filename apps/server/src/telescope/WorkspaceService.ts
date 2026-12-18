@@ -505,8 +505,9 @@ const make = Effect.gen(function* () {
     if (environmentId !== (yield* environment.getEnvironmentId)) return;
     const project = yield* projects.get(projectId).pipe(
       Effect.mapError(
-        () =>
+        (cause) =>
           new Telescope.WorkspaceError({
+            cause,
             reason: "storage",
             message: "Projects are unavailable.",
           }),

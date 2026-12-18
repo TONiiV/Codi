@@ -1,9 +1,4 @@
-import {
-  DEFAULT_SERVER_SETTINGS,
-  UsageDay,
-  type UsagePricing,
-  type UsageSummaryInput,
-} from "@t3tools/contracts";
+import { DEFAULT_SERVER_SETTINGS, UsageDay, type UsagePricing } from "@t3tools/contracts";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";
@@ -25,11 +20,10 @@ describe("Spec: Server Usage Summary", () => {
         label: "Usage Revision Host",
         httpBaseUrl: "https://usage-rev.example.test",
       });
-      const revInput: UsageSummaryInput = {
-        timeZone: "UTC",
+      const revInput = Server.usageInput({
         sinceDay: UsageDay.make("2026-08-01"),
         untilDay: UsageDay.make("2026-08-01"),
-      };
+      });
       const baseSource = Server.cursorSource(false);
       const baseSummary = Server.usageSummary(revInput, 0.01, {
         readAt: "2026-08-01T10:00:00.000Z",

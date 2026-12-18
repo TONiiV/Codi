@@ -1190,17 +1190,20 @@ function useChatMarkdownState(
     // The panel reads relative paths from the thread's folder. A pull request body's `cwd` is the
     // checkout of its repository, which can be another folder.
     const panelRoot = threadPanelRoot(threadRef);
-    const openAt = (path: string) =>
-      useRightPanelStore
-        .getState()
-        .openFile(
-          threadRef,
-          !fileMount && cwd && panelRoot !== undefined && cwd !== panelRoot
-            ? resolveWorkspaceFilePath(path, cwd)
-            : path,
-          fileLinkMeta.line,
-          ...(fileMount ? ([undefined, fileMount] as const) : []),
-        );
+    const openAt = (path: string) => {
+      const { openFile } = useRightPanelStore.getState();
+      if (fileMount !== undefined) {
+        openFile(threadRef, path, fileLinkMeta.line, undefined, fileMount);
+        return;
+      }
+      openFile(
+        threadRef,
+        cwd && panelRoot !== undefined && cwd !== panelRoot
+          ? resolveWorkspaceFilePath(path, cwd)
+          : path,
+        fileLinkMeta.line,
+      );
+    };
     if (
       fileLinkMeta.workspaceLookupPath === null ||
       !cwd ||

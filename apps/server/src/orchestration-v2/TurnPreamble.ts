@@ -35,8 +35,10 @@ export const layer = Layer.sync(TurnPreamble, () => {
     forTurn: Effect.fn("TurnPreamble.forTurn")(function* (input) {
       return yield* current(input);
     }),
-    contribute: Effect.fn("TurnPreamble.contribute")(function* (contributor) {
-      current = contributor;
-    }),
+    contribute: Effect.fn("TurnPreamble.contribute")((contributor) =>
+      Effect.sync(() => {
+        current = contributor;
+      }),
+    ),
   });
 });

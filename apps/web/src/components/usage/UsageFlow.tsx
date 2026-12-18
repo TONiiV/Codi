@@ -4,7 +4,7 @@ import { isCompatibleUsageContractVersion, type MergedUsage } from "@t3tools/sha
 import { useState } from "react";
 
 import { useProjects } from "../../state/entities";
-import type { EnvironmentUsageStatus } from "../../state/usage";
+import type { EnvironmentUsageStatus } from "@t3tools/client-runtime/state/usage-selection";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "../ui/empty";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { TYPE_COLORS } from "./usageBreakdown";

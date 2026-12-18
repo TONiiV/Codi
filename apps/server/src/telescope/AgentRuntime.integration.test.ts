@@ -33,7 +33,7 @@ import { ServerConfig } from "../config.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import { MemoryToolkit } from "../mcp/toolkits/memory/tools.ts";
 import { TelescopeToolkit } from "../mcp/toolkits/telescope/tools.ts";
-import { CodexProviderCapabilitiesV2 } from "../orchestration-v2/Adapters/CodexAdapterV2.ts";
+import { CodexProviderCapabilities } from "../orchestration-v2/Adapters/CodexAdapterSupport.ts";
 import * as CommandReceiptStore from "../orchestration-v2/CommandReceiptStore.ts";
 import * as EffectOutbox from "../orchestration-v2/EffectOutbox.ts";
 import * as EventStore from "../orchestration-v2/EventStore.ts";
@@ -41,7 +41,7 @@ import * as Orchestrator from "../orchestration-v2/Orchestrator.ts";
 import * as ProjectionStore from "../orchestration-v2/ProjectionStore.ts";
 import * as ProjectStore from "../orchestration-v2/ProjectStore.ts";
 import * as ProviderAdapterRegistry from "../orchestration-v2/ProviderAdapterRegistry.ts";
-import * as ProviderReplayHarness from "../orchestration-v2/testkit/ProviderReplayHarness.ts";
+import * as ProviderReplayHarness from "../../testkit/ProviderReplayHarness.ts";
 import * as ThreadManagementService from "../orchestration-v2/ThreadManagementService.ts";
 import * as TurnPreamble from "../orchestration-v2/TurnPreamble.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
@@ -104,12 +104,12 @@ const makeHarness = Effect.fn("makeHarness")(function* (options: {
   readonly holdScratch?: boolean;
 }) {
   const cwd = yield* checkpointWorkspace(`telescope-agent-runtime-${options.mcp}`);
-  const events = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2Event>();
+  const events = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterEvent>();
   const sessions = yield* Queue.unbounded<{
     readonly onBehalfOf?: string;
     readonly visible: boolean;
   }>();
-  const started = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterV2TurnInput>();
+  const started = yield* Queue.unbounded<ProviderAdapter.ProviderAdapterTurnInput>();
   const finished = yield* Queue.unbounded<Telescope.AgentRun>();
   // With `holdTokens`, the listener waits for a permit at each turn's tokens, as a busy one lags.
   const recorded = yield* Queue.unbounded<void>();
@@ -124,10 +124,10 @@ const makeHarness = Effect.fn("makeHarness")(function* (options: {
     readonly memory: MemoryService.MemoryService["Service"];
   }>();
   const capabilities = {
-    ...CodexProviderCapabilitiesV2,
-    tools: { ...CodexProviderCapabilitiesV2.tools, supportsMcpTools: options.mcp },
+    ...CodexProviderCapabilities,
+    tools: { ...CodexProviderCapabilities.tools, supportsMcpTools: options.mcp },
   };
-  const adapter: ProviderAdapter.ProviderAdapterV2["Service"] = {
+  const adapter: ProviderAdapter.ProviderAdapter["Service"] = {
     instanceId,
     driver,
     getCapabilities: () => Effect.succeed(capabilities),
@@ -197,7 +197,7 @@ const makeHarness = Effect.fn("makeHarness")(function* (options: {
         };
       }),
   };
-  const complete = (turn: ProviderAdapter.ProviderAdapterV2TurnInput, inputTokens: number) =>
+  const complete = (turn: ProviderAdapter.ProviderAdapterTurnInput, inputTokens: number) =>
     Effect.gen(function* () {
       const now = yield* DateTime.now;
       const id = ProviderTurnId.make(`provider-turn:${turn.attemptId}`);

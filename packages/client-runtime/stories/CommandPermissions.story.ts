@@ -8,6 +8,9 @@ import {
   AuthSettingsWriteScope,
   AuthSourceControlWriteScope,
   AuthTerminalOperateScope,
+  AuthTelescopeMemberScope,
+  AuthTelescopeAdminScope,
+  Telescope,
   EnvironmentId,
   ScheduledTaskId,
   ThreadId,
@@ -61,6 +64,8 @@ describe("Spec: Command Permissions and Scope Enforcement", () => {
         { method: WS_METHODS.providerMcpSignInStart, scope: AuthProvidersManageScope },
         { method: WS_METHODS.workflowsSaveDefinition, scope: AuthTerminalOperateScope },
         { method: WS_METHODS.peerLinksAnswerRequest, scope: AuthAccessWriteScope },
+        { method: Telescope.WS_METHODS.taskLinkThread, scope: AuthTelescopeMemberScope },
+        { method: Telescope.WS_METHODS.taskUnlinkThread, scope: AuthTelescopeMemberScope },
       ] as const;
       const secretScopes = [AuthSettingsWriteScope, AuthProvidersManageScope] as const;
 
@@ -86,6 +91,22 @@ describe("Spec: Command Permissions and Scope Enforcement", () => {
           Commands.expectDenied(other, method),
           Commands.grant(target, []),
           Commands.expectDenied(target, method),
+        ]),
+
+        ...[
+          Telescope.WS_METHODS.routingSet,
+          Telescope.WS_METHODS.routingDelete,
+          Telescope.WS_METHODS.projectRuleSet,
+          Telescope.WS_METHODS.projectCreate,
+          Telescope.WS_METHODS.projectUpdate,
+          Telescope.WS_METHODS.projectDelete,
+          Telescope.WS_METHODS.projectAddMount,
+          Telescope.WS_METHODS.projectRemoveMount,
+        ].flatMap((method) => [
+          Commands.grant(target, [AuthTelescopeMemberScope]),
+          Commands.expectDenied(target, method, { requiredPermission: AuthTelescopeAdminScope }),
+          Commands.grant(target, [AuthTelescopeAdminScope]),
+          Commands.expectAllowed(target, method),
         ]),
 
         // Multi-scope command requires every listed grant.

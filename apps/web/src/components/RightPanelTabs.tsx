@@ -476,6 +476,7 @@ function RightPanelEmptyState(props: {
       ? [
           {
             label: msg("Subagents"),
+            kind: "subagents",
             description: msg("Watch and open subagents running for this thread."),
             icon: Bot,
             shortcut: "A",
@@ -1471,6 +1472,7 @@ export function RightPanelTabs({ ref, ...props }: RightPanelTabsProps) {
       ? [
           {
             label: msg("Subagents"),
+            kind: "subagents",
             icon: Bot,
             shortcut: "A",
             available: props.subagentsAvailable === true,

@@ -39,7 +39,7 @@ const TOOL_POWERS: Readonly<Record<Telescope.GatewayTool, Telescope.GrantPower |
 };
 const SECRET_KEY = /token|secret|password|passphrase|api.?key|authorization|cookie|credential/i;
 
-const decodeTool = Schema.decodeUnknownEffect(Telescope.GatewayTool);
+const isTool = Schema.is(Telescope.GatewayTool);
 const RunRow = Schema.Struct({
   run_id: Telescope.AgentRunId,
   workspace_id: Telescope.WorkspaceId,
@@ -363,9 +363,8 @@ const make = Effect.gen(function* () {
     args: Schema.Json,
     use: (caller: ToolCaller) => Effect.Effect<A, E, R>,
   ) {
-    const tool = yield* decodeTool(toolName).pipe(
-      Effect.mapError(() => new ToolGatewayDenied({ reason: "unknown_tool" })),
-    );
+    if (!isTool(toolName)) return yield* new ToolGatewayDenied({ reason: "unknown_tool" });
+    const tool = toolName;
     const [run] = yield* db.latestRunForThread(threadId, decodeRuns);
     if (run === undefined) return yield* new ToolGatewayDenied({ reason: "no_run", tool });
     const worker = yield* db.select(run.workspace_id, "delegations", decodeDelegationIds, {

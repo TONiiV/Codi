@@ -10,10 +10,10 @@ import * as Layer from "effect/Layer";
 import * as Path from "effect/Path";
 import * as Schema from "effect/Schema";
 import * as TestConsole from "effect/testing/TestConsole";
-import { Command } from "effect/cli";
+import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as CliError from "effect/cli/CliError";
 
-import { cli } from "../binCli.ts";
+import { runCliWith } from "../binCli.ts";
 import * as ServerEnvironment from "../environment/ServerEnvironment.ts";
 import * as SqlitePersistence from "../persistence/Sqlite.ts";
 import * as WorkspaceService from "../telescope/WorkspaceService.ts";
@@ -29,13 +29,7 @@ const makeHome = Effect.gen(function* () {
   const t3 = (...args: ReadonlyArray<string>) =>
     Effect.gen(function* () {
       const before = (yield* TestConsole.logLines).length;
-      yield* Command.runWith(cli, { version: "0.0.0" })([
-        ...args,
-        "--base-dir",
-        baseDir,
-        "--log-level",
-        "error",
-      ]);
+      yield* runCliWith([...args, "--base-dir", baseDir, "--log-level", "error"]);
       return (yield* TestConsole.logLines).slice(before).join("\n");
     });
   // Joining needs a device session, which the CLI never is; the member accepts like the app does.
@@ -78,6 +72,7 @@ const layer = Layer.mergeAll(
   NodeServices.layer,
   NodeCrypto.layer,
   NetService.layer,
+  FetchHttpClient.layer,
   TestConsole.layer,
 );
 

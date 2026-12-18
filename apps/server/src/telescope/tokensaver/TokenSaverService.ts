@@ -159,7 +159,7 @@ const make = Effect.gen(function* () {
     const home =
       env["CLAUDE_CONFIG_DIR"]?.trim() || path.join(yield* HostProcess.HomeDirectory, ".claude");
     const { files } = yield* Effect.promise(() =>
-      listTranscriptFiles(path.join(home, "projects"), window.sinceMs),
+      listTranscriptFiles([path.join(home, "projects")], window.sinceMs),
     );
     // Claude Code names a transcript after its session id. A resumed session can leave one in
     // each project directory it ran in; subagents write `<session>/subagents/agent-*.jsonl`.

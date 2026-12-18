@@ -20,6 +20,10 @@ import type * as SchemaAST from "effect/SchemaAST";
 import * as Stream from "effect/Stream";
 import type { Tool, Toolkit } from "effect/ai";
 
+import * as PendingUploadOwners from "../../../assets/PendingUploadOwners.ts";
+import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
+import * as TaskFolderStore from "../../../workspace/TaskFolderStore.ts";
+import * as WorkspaceFolders from "../../../workspace/WorkspaceFolders.ts";
 import * as AssetSigner from "../../../assets/AssetSigner.ts";
 import * as ServerSecretStore from "../../../auth/ServerSecretStore.ts";
 import * as ServerConfig from "../../../config.ts";
@@ -94,6 +98,11 @@ const layer = (opened: Array<string>) =>
     McpToolAccess.HandlersLayer.layer(AttachmentHandlers.layer),
     McpToolAccess.HandlersLayer.layer(PullRequestsHandlers.layer),
   ).pipe(
+    Layer.provide(
+      WorkspaceFolders.layer.pipe(
+        Layer.provide(Layer.merge(ProjectStore.layer, TaskFolderStore.layer)),
+      ),
+    ),
     Layer.provideMerge(
       Layer.mergeAll(
         services,
@@ -103,7 +112,7 @@ const layer = (opened: Array<string>) =>
             Effect.sync(() => {
               if ((fields as ReadonlyArray<string>).includes("messages"))
                 opened.push("t3_thread_send_attachments");
-              return { thread: { id: threadId } } as never;
+              return { thread: liveThreadShell(threadId), messages: [] } as never;
             }),
           dispatch: (command) =>
             Effect.sync(
@@ -128,6 +137,7 @@ const layer = (opened: Array<string>) =>
             ),
         }),
         Layer.mock(Orchestrator.OrchestratorV2)({ getThreadShell: () => Effect.succeed(null) }),
+        PendingUploadOwners.layer,
         Layer.mock(AssetSigner.AssetSigner)({}),
         Layer.mock(ServerSecretStore.ServerSecretStore)({}),
         Layer.mock(PullRequestService.PullRequestService)({}),
@@ -210,6 +220,7 @@ const scheduledTask = {
   projectId: web,
   boundThreadId: null,
   freshSession: false,
+  sendMode: "auto" as const,
   schedule: { type: "interval" as const, everyMs: 60_000 },
   nextRunAt: null,
   lastRunStatus: "never" as const,

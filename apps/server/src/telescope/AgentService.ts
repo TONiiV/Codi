@@ -296,8 +296,9 @@ const make = Effect.gen(function* () {
     projects.list({ projectIds }).pipe(
       Effect.map((rows) => new Map(rows.map((row) => [row.projectId, row.title]))),
       Effect.mapError(
-        () =>
+        (cause) =>
           new Telescope.WorkspaceError({
+            cause,
             reason: "storage",
             message: "Project titles are unavailable.",
           }),

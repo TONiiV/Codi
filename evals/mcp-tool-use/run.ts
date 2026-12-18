@@ -678,6 +678,7 @@ const forArm = (value: string, arm: Arm | undefined) =>
 const visibleT3Tools = (options: {
   readonly subagent?: boolean;
   readonly forge?: boolean;
+  readonly links?: boolean;
   readonly telescope?: boolean;
   readonly agentFeedback?: Contracts.AgentFeedbackMode;
   readonly arm?: Arm;
@@ -3730,7 +3731,7 @@ const main = Effect.gen(function* () {
   for (const testCase of selected) {
     const key = baseKey(testCase);
     if (bases.has(key)) continue;
-    const [role = "top", device, browser, links, telescope, forge, feedback] = key.split(":") as [
+    const [role, device, browser, links, telescope, forge, feedback] = key.split(":") as [
       McpToolUseCase["setup"]["role"],
       string,
       string,

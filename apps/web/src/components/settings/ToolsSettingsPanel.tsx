@@ -1386,7 +1386,7 @@ function AgentMcpServerRows({
                     label={gt`Already in Codi.`}
                   >
                     <CheckIcon aria-hidden className="size-3.5 shrink-0" />
-                    <T context="agent MCP server already added to Codi">Added</T>
+                    <T context="agent MCP server already added to T3 Code">Added</T>
                   </SharedTooltipTrigger>
                 ) : unsupported ? (
                   <SharedTooltipTrigger
@@ -1410,7 +1410,7 @@ function AgentMcpServerRows({
                       disabled={!canAdd}
                       onClick={() => onImport(server, suggestMcpServerName(server.name, names))}
                     >
-                      <T context="verb, adds an agent's MCP server to Codi">Add</T>
+                      <T context="verb, adds an agent's MCP server to T3 Code">Add</T>
                     </Button>
                   </EditControl>
                 )}
