@@ -265,6 +265,8 @@ jobs:
         # A committed merge is saved even when a later step failed.
         if: ${{ !cancelled() && steps.merge.outcome == 'success' }}
         env:
+          # With both remotes present, gh can default to pingdotgg/t3code.
+          GH_REPO: ${{ github.repository }}
           PAT: ${{ secrets.UPSTREAM_SYNC_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           PASSED: ${{ steps.check.outputs.passed }}
