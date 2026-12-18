@@ -165,6 +165,8 @@ export const UsageSummaryInput = Schema.Struct({
   modelFilter: Schema.optional(UsageModelFilter),
   /** The newest USAGE_CONTRACT_VERSION the client reads. */
   contractVersion: Schema.optional(NonNegativeInt),
+  /** Revision from a previous summary; when matched, the server omits `buckets` and sets `notModified`. */
+  ifRevision: Schema.optional(TrimmedNonEmptyString),
 });
 export type UsageSummaryInput = typeof UsageSummaryInput.Type;
 
@@ -192,6 +194,10 @@ export const UsageSummary = Schema.Struct({
   modelFilter: Schema.optional(UsageModelFilter),
   /** Absent from servers that read every provider without asking. */
   accessRequests: Schema.optional(ForwardCompatibleArray(UsageAccessRequest)),
+  /** Content digest of this summary's bucket payload for conditional `ifRevision` re-reads. */
+  revision: Schema.optional(TrimmedNonEmptyString),
+  /** True when `ifRevision` matched `revision`; `buckets` is empty and the caller reuses cached buckets. */
+  notModified: Schema.optional(Schema.Literal(true)),
 });
 export type UsageSummary = typeof UsageSummary.Type;
 

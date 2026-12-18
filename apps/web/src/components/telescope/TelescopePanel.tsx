@@ -1,3 +1,4 @@
+import { useMessages } from "gt-react";
 import { useAtomValue } from "@effect/atom-react";
 import { scopedThreadKey, scopeProjectRef } from "@t3tools/client-runtime/environment";
 import {
@@ -193,7 +194,7 @@ function FileTab(props: {
           availableEditors,
           pendingSurfaceIds: props.pendingSurfaceIds,
           onOpenFile: (relativePath) =>
-            useRightPanelStore.getState().openFile(panelRef, relativePath, undefined, projectId),
+            useRightPanelStore.getState().openFile(panelRef, relativePath, undefined, undefined, projectId),
           onPendingChange,
         }}
       />
@@ -216,6 +217,7 @@ export function TelescopePanel(props: {
   readonly layoutElement: HTMLElement | null;
 }) {
   const { panelRef } = props;
+  const m = useMessages();
   const { environmentId } = panelRef;
   const workspace = useTelescopeWorkspaces().current;
   const taskParam = useTaskParam();
@@ -449,7 +451,7 @@ export function TelescopePanel(props: {
               projectId === undefined
                 ? undefined
                 : readProject(scopeProjectRef(environmentId, projectId))?.workspaceRoot;
-            if (root !== undefined) copyFilePathToClipboard(relativePath, root);
+            if (root !== undefined) copyFilePathToClipboard(relativePath, root, m);
           }}
           onAddBrowser={() => actions.createBrowserSurface()}
           onAddBrowserInProfile={actions.createBrowserSurfaceStable}
@@ -459,7 +461,7 @@ export function TelescopePanel(props: {
             if (filesTarget.ready) {
               useRightPanelStore
                 .getState()
-                .openFile(panelRef, ".", undefined, filesTarget.projectId);
+                .openFile(panelRef, ".", undefined, undefined, filesTarget.projectId);
             }
           }}
           onAddPullRequest={noop}

@@ -1,9 +1,6 @@
 import { beforeEach } from "vite-plus/test";
 import { commands } from "vite-plus/test/browser";
 
-import "../src/i18n";
-import { initializeI18n } from "../src/i18n/initializeI18n";
-
 declare module "vite-plus/test/browser" {
   interface BrowserCommands {
     /** Defined in vite.config.ts. Moves Playwright's mouse off the page. */
@@ -40,9 +37,6 @@ beforeEach(async () => {
   await commands.resetPointer();
 });
 
-// Browser test files share one origin, so persisted stores (composer drafts) would hydrate
-// with the previous file's leftovers. Runs before the test file imports any store.
-localStorage.clear();
-
 // The app initializes GT at startup; components using its hooks need the same here.
-initializeI18n();
+await import("../src/i18n");
+await import("../src/i18n/initializeI18n");

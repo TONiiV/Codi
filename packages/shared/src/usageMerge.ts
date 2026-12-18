@@ -55,6 +55,11 @@ export interface ProjectProviderTotals {
   readonly categoryCost: CategoryCost;
 }
 
+export function splitOutputTokens({ outputTokens, reasoningTokens }: UsageTokenTotals) {
+  const thinking = Math.min(outputTokens, reasoningTokens);
+  return { thinking, otherOutput: outputTokens - thinking };
+}
+
 export interface DailyTotals {
   readonly day: string;
   readonly costUsd: number;

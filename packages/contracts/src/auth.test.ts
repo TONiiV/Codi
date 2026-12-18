@@ -12,6 +12,7 @@ import {
   sessionGrantsScope,
   sessionHasLegacyPermissions,
 } from "./auth.ts";
+import { EnvironmentAuthInvalidError } from "./environmentHttp.ts";
 
 describe("authorization grants", () => {
   it("decodes legacy review credentials without offering them in new grants", () => {
@@ -146,4 +147,38 @@ describe("authorization grants", () => {
       expect(sessionHasLegacyPermissions({ authenticated: true, permissions })).toBe(expected);
     },
   );
+
+  it("keeps auth invalid credential failure reasons forward- and backward-compatible", () => {
+    const codec = Schema.toCodecJson(EnvironmentAuthInvalidError);
+    const expired = new EnvironmentAuthInvalidError({
+      code: "auth_invalid",
+      reason: "invalid_credential",
+      credentialFailureReason: "session_expired",
+      traceId: "trace-1",
+    });
+    const encoded = Schema.encodeSync(codec)(expired);
+    expect(encoded).toMatchObject({
+      code: "auth_invalid",
+      reason: "invalid_credential",
+      credentialFailureReason: "session_expired",
+    });
+    expect(Schema.decodeSync(codec)(encoded).credentialFailureReason).toBe("session_expired");
+    expect(
+      Schema.decodeSync(codec)({
+        _tag: "EnvironmentAuthInvalidError",
+        code: "auth_invalid",
+        reason: "invalid_credential",
+        traceId: "trace-old",
+      }).credentialFailureReason,
+    ).toBeUndefined();
+    expect(
+      Schema.decodeSync(codec)({
+        _tag: "EnvironmentAuthInvalidError",
+        code: "auth_invalid",
+        reason: "invalid_credential",
+        credentialFailureReason: "future_reason",
+        traceId: "trace-future",
+      }).credentialFailureReason,
+    ).toBeUndefined();
+  });
 });
