@@ -238,7 +238,8 @@ jobs:
           the policy. Typical causes: fork code calls an upstream API that changed, a t("key")
           whose English text upstream reworded (update en.json), an import one side removed.
           Make the smallest change, and confirm it with the same check on the files you
-          changed (vp run typecheck, vp test run <files>, vp lint <files>). Do not commit.
+          changed (vp exec effect-tsgo tsrs --noEmit -p <package-dir>,
+          vp test run <files>, vp lint <files>). Do not commit.
           EOF
           # The PR checks, scoped to what the fork changes relative to upstream. Upstream's own CI
           # covers its changes.
@@ -250,7 +251,7 @@ jobs:
             tail -80 "$RUNNER_TEMP/check.log"
             [ "$attempt" = 3 ] && break
             "$RUNNER_TEMP/claude-run.sh" "$RUNNER_TEMP/fix.md" \
-              "Bash(vp run typecheck:*)" "Bash(vp test run:*)" "Bash(vp lint:*)" "Bash(vp fmt:*)" \
+              "Bash(vp exec effect-tsgo tsrs --noEmit -p:*)" "Bash(vp test run:*)" "Bash(vp lint:*)" "Bash(vp fmt:*)" \
               || break
             git add -A
             git diff --cached --name-only | xargs -r vp fmt --no-error-on-unmatched-pattern
@@ -341,6 +342,6 @@ jobs:
             if [ -s "$RUNNER_TEMP/conflicts" ]; then
               echo
               echo "Conflicted files:"
-              sed 's/^/- `/; s/$/`/' "$RUNNER_TEMP/conflicts"
+              awk '{ print "- `" $0 "`" }' "$RUNNER_TEMP/conflicts"
             fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-// @effect-diagnostics nodeBuiltinImport:off - a standalone script run with `node`, outside the Effect runtime.
+// oxlint-disable effecttsgo/node-builtin-import -- a standalone script run with `node`, outside the Effect runtime.
 // Re-measures the agent context budget after an upstream merge. The Codi rename only shortens
 // the measured text, so the measured values are taken when none grew. A grown value means text
 // was added, which needs the evals in evals/README.md first: the file is left alone and this
