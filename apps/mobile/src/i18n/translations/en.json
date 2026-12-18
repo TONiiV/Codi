@@ -275,12 +275,12 @@
   "82bcca755b3375da": "The preview tunnel is off there, so its local servers only open in the streamed browser.",
   "02149a5e94cf92b9": "This device can't open localhost pages",
   "01e9eeba94f16e47": [["reason"], " You can still use the streamed browser for this tab."],
-  "dfeb121b3d5b58c6": ["Update T3 Code on ", ["environment"]],
+  "421a1fcaeeb06efd": ["Update Codi on ", ["environment"]],
   "75468727bc97f171": ["Not connected to ", ["environment"]],
   "ef0966762e0bc8a2": ["Can't reach ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "5eb995bad659a2dd": [
     ["environment"],
-    " runs a version of T3 Code that can't open its localhost pages on this device. Update it there, then try again."
+    " runs a version of Codi that can't open its localhost pages on this device. Update it there, then try again."
   ],
   "e0024a2eaf9b5531": [
     "Pages on ",
@@ -337,13 +337,13 @@
       }
     ]
   ],
-  "dc169b011b0738a6": [
+  "6b9f15863124fe9c": [
     ["device"],
     " connected through ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in T3 Code on that computer."
+    ". If this was not you, remove it in Settings → Access in Codi on that computer."
   ],
-  "c8b9648b261cadc6": [
+  "c6797d73e982cd5c": [
     [
       "count",
       "plural",
@@ -354,15 +354,15 @@
     ],
     " connected through ",
     ["product"],
-    ". If this was not you, remove them in Settings → Access in T3 Code on that computer."
+    ". If this was not you, remove them in Settings → Access in Codi on that computer."
   ],
-  "264a434905bff2fe": [
+  "45fc8b8a96708536": [
     ["device"],
     " connected through ",
     ["product"],
-    ". If this was not you, remove it in Settings → Access in T3 Code on each computer."
+    ". If this was not you, remove it in Settings → Access in Codi on each computer."
   ],
-  "6d9f3fb9c7f97392": [
+  "56b78e85f3037e40": [
     [
       "count",
       "plural",
@@ -373,7 +373,7 @@
     ],
     " connected through ",
     ["product"],
-    ". If this was not you, remove them in Settings → Access in T3 Code on each computer."
+    ". If this was not you, remove them in Settings → Access in Codi on each computer."
   ],
   "1b724aa461039271": "Deny",
   "24cb27df6ff1c9fc": "Approve",
@@ -630,9 +630,9 @@
   "20de429f218cecde": [["name"], " is overloaded"],
   "cc68f10e6c5a1150": "Agents keep waiting while the system frees up memory, so they may stop responding. Stopping the largest agent helps the rest.",
   "86bfd4007360f1b2": "Agents fail once the disk is full. Remove worktrees you no longer need.",
-  "54088d2b7b56b87b": [
+  "e05ac5260f1fdaa9": [
     ["free"],
-    " left where T3 Code keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
+    " left where Codi keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "a2ef71d438eccb33": "Some tasks are waiting for a free CPU.",
   "17fa2f20e4ca5c3f": "Some tasks are waiting for disk reads or writes.",
@@ -891,7 +891,7 @@
   "06f372b474ad4cc7": "Environment offline",
   "d499607681259951": "Reconnect to load issues.",
   "9d4dd7d1d3c2c1bf": "Issues unavailable",
-  "129754340233135d": "Update the environment's T3 Code server to browse issues.",
+  "4392c73e0c22482d": "Update the environment's Codi server to browse issues.",
   "a20baba0c6f9c47f": "Connect an environment",
   "6302509a41c43566": "Add an environment in Settings to browse its issues.",
   "ee07a37a7d4fa36f": "The next page failed.",
@@ -2415,7 +2415,7 @@
   "67b629d0f2dcabdb": "When I ask",
   "0c642bfe7530bfda": "When you ask, you see a short report and send it if you approve.",
   "7649181bd2173f19": "Automatic",
-  "1c3550ca6f3e631a": "Agents also report T3 Code problems they hit on their own.",
+  "af2b2fb26c630cc2": "Agents also report Codi problems they hit on their own.",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Fast worktree checkout",
   "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
@@ -3612,7 +3612,7 @@
   "08ace06c89b1257e": "Finish sign-in",
   "702686f194689cec": "Don't ask again",
   "688280f8a1e75025": "Turn off",
-  "6a8ce5846e51d3bd": ["Turn off ", ["server"], " for agents in T3 Code"],
+  "f9da9ab5a2334d35": ["Turn off ", ["server"], " for agents in Codi"],
   "2f534072153fe558": "Turned off",
   "a10f79215faceff5": [["preview"], ", turned off"],
   "9fe86c1eda93d28b": ["Image unavailable. ", ["detail"]],
@@ -3633,7 +3633,7 @@
   "6d49600afc9dede2": "No messages waiting in this queue.",
   "509a461bc24d0107": "Attachments",
   "7ac271fd763812bc": "Queued message",
-  "202218c66cf95127": "Sent by T3 Code",
+  "a6bec3e58c6725be": "Sent by Codi",
   "79dc8f0e03d92a29": "Editing",
   "a4a5a4c55a65e00d": ["Actions for queued message ", ["number"]],
   "30acc752519ca54c": "Send now",
@@ -4456,10 +4456,10 @@
   "ece7c59acc26a52f": "Resolving deltas",
   "72ff7998c0bc5796": "Checking out files",
   "f999afca00c8768e": "Stalled",
-  "1c0b60942485e277": [["organization"], " manages T3 Code updates."],
-  "3790963245580be2": [
+  "709a2287d3470183": [["organization"], " manages Codi updates."],
+  "f4a7635463eb0e81": [
     ["organization"],
-    " manages T3 Code updates. Only stable releases can be installed."
+    " manages Codi updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " limits threads to Supervised."],
   "3d01047596ba4f86": [["organization"], " limits threads to Auto-accept edits."],
@@ -4481,12 +4481,12 @@
     ["organization"],
     "'s policy does not allow project worktree layout commands."
   ],
-  "b13dfb8a465528df": [
+  "474829863e7a5651": [
     "Prepare context while the agent works with ",
     ["providers"],
     ". For ",
     ["openCode"],
-    ", changes apply the next time T3 Code starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
+    ", changes apply the next time Codi starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "Use default",
   "9166fb07e13f1ba7": "When you return",
@@ -4495,7 +4495,7 @@
   "173fdc5b4643db9d": "Not installed on this machine.",
   "844111bf06abda7b": "Needs Keychain access to read its cookies.",
   "5200d1e06ba2b6af": "No encryption key in your Keychain. Sign in to that browser once, then retry.",
-  "5ca851d41763ed6e": "Give T3 Code Full Disk Access in System Settings → Privacy & Security, then retry.",
+  "b5c12898fd229c85": "Give Codi Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Quit the browser first so its cookie database can be read.",
   "a9c9b92f663fa340": "Importing from this browser isn't possible on this platform.",
   "d8429a8868b599d8": "The system keyring could not be accessed. Make sure your desktop keyring is running and unlocked, then retry.",
@@ -4641,11 +4641,11 @@
   "883d489d2c10e9c0": ["Accepted for ", ["machine"]],
   "9438f05ee269d191": "Declined",
   "d507ee6caf81d7fd": "Closed",
-  "127f416f5b8ac336": "macOS can include local agents and their tools in T3 Code’s memory total.",
-  "0720c6a62e83b5b4": [
+  "0551ef11d9d530ef": "macOS can include local agents and their tools in Codi’s memory total.",
+  "ebdbc04c88ee8d92": [
     "Local agents and their tools use about ",
     ["usage"],
-    ". macOS can include this in T3 Code’s memory total."
+    ". macOS can include this in Codi’s memory total."
   ],
   "cd1f04ec5213bc69": ["closed this as ", ["reason"]],
   "37e7b53aa3d58048": "closed this",
@@ -7135,23 +7135,23 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "This client requires a newer server. Update T3 Code on ",
+  "d8c0a885c68500e2": [
+    "This client requires a newer server. Update Codi on ",
     ["host"],
     " to connect."
   ],
   "061db4286660c980": "This device is offline",
   "7ada273df5553bca": "This device is still loading its T3 Connect sign-in",
   "bc1e9f13486ec3a5": [["host"], " is waiting for someone to approve this device"],
-  "48914c27b7c236c1": [["host"], " runs an older T3 Code"],
+  "415d3398643506df": [["host"], " runs an older Codi"],
   "1264a8595d7f54c0": "This device's clock is off",
   "7f1fbbeca06af652": [["host"], " is not linked to your T3 Connect account"],
   "a74cb03733de05dd": "T3 Connect returned an error",
   "9cb566bb725d2984": [["host"], "'s tunnel is still being set up"],
   "57dea97fc7fb406f": ["T3 Connect is not turned on for ", ["host"]],
   "ec84381209552a7a": [["host"], "'s tunnel is offline"],
-  "ff7dd3aab2eb7853": ["Tunnel works, but T3 Code on ", ["host"], " did not answer"],
-  "d5e292bd317ce0f5": ["T3 Code on ", ["host"], " sent an unexpected answer"],
+  "2db9f5516e7359ba": ["Tunnel works, but Codi on ", ["host"], " did not answer"],
+  "2dc68497555d4c7b": ["Codi on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": [["host"], "'s tunnel address did not resolve"],
   "e10f24b8aaffb6cc": ["Secure connection to ", ["host"], "'s tunnel failed"],
   "89afd6fd3f7e1da0": [["host"], "'s tunnel refused the connection"],
@@ -7161,16 +7161,16 @@
   "c987a6d0235cc6c4": "This device can't reach T3 Connect",
   "8f820ec6dbabefd2": ["This device can't reach ", ["host"], "'s tunnel"],
   "5ec39810fe974f5c": ["T3 Connect could not reach ", ["host"], "'s tunnel"],
-  "51ae508ed80acee6": ["T3 Code on ", ["host"], " did not accept this device"],
-  "0bdc021cb93821d7": ["T3 Code on ", ["host"], " did not answer"],
+  "fcaeccd0932d648e": ["Codi on ", ["host"], " did not accept this device"],
+  "0edc3a42f1c82e7d": ["Codi on ", ["host"], " did not answer"],
   "bb54c41bcdcd711b": [
     "On ",
     ["host"],
     ", check Settings > Sharing & access or run `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Connect this device to the internet. T3 Code reconnects on its own.",
-  "6c121f1343c70355": "Wait a moment. T3 Code retries on its own.",
-  "50aa3d832d08ed63": "If it keeps waiting, reload or restart T3 Code on this device.",
+  "34921802d17dbd09": "Connect this device to the internet. Codi reconnects on its own.",
+  "060a403b5024da54": "Wait a moment. Codi retries on its own.",
+  "68c60333dfa17a11": "If it keeps waiting, reload or restart Codi on this device.",
   "d8acbd125d2486c5": [
     "On a device already connected to ",
     ["host"],
@@ -7184,7 +7184,7 @@
     ", open Settings > Sharing & access and approve this device."
   ],
   "f3e316ff9ac84c8f": ["Or run `t3 auth connect-device approve ", ["code"], "` on ", ["host"], "."],
-  "2cdb53a074eaf3e2": ["Update T3 Code on ", ["host"], "."],
+  "7fba697b6d610290": ["Update Codi on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Turn on automatic date and time on this device and on ",
     ["host"],
@@ -7196,18 +7196,18 @@
     ["host"],
     ", open Settings > Sharing & access and turn T3 Connect on."
   ],
-  "5aa542d96a0586e4": "Wait a minute. T3 Code retries on its own.",
-  "da20a85d67fc4a71": "Wait a few minutes. T3 Code retries on its own.",
+  "ab5a96f29d50ad42": "Wait a minute. Codi retries on its own.",
+  "7436d9996299dc29": "Wait a few minutes. Codi retries on its own.",
   "e3f82d69d5f4af68": "If it keeps failing, copy the diagnostics and report it.",
-  "22c061bbf746d551": ["Make sure ", ["host"], " is awake and T3 Code is running on it."],
+  "d36d9383c4f841b9": ["Make sure ", ["host"], " is awake and Codi is running on it."],
   "39eb7a38b5f05efa": [
     "A VPN or Tailscale exit node on ",
     ["host"],
     " can block the tunnel (port 7844). Turn it off or allow the tunnel."
   ],
-  "3819e28f9f4791d8": ["Open or restart T3 Code on ", ["host"], "."],
+  "c5192751ef2671b4": ["Open or restart Codi on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Make sure ", ["host"], " is awake and online."],
-  "66be29976146fa46": "Restart T3 Code on this device.",
+  "818f178aad55f0e3": "Restart Codi on this device.",
   "a06bdd94d9a766d7": [
     "If it keeps failing, remove ",
     ["host"],
@@ -7225,10 +7225,10 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Make sure T3 Code is running on ", ["host"], "."],
+  "c687c08b020aeffd": ["Make sure Codi is running on ", ["host"], "."],
   "908211dc25baaa25": "Retry. If it keeps failing, copy the diagnostics.",
   "febd60fc49e52e52": [["host"], " tunnel"],
-  "77cf0dd437e97fc8": ["T3 Code on ", ["host"]],
+  "b29dba2e380e15e5": ["Codi on ", ["host"]],
   "19525502f7f9d83d": "Cause",
   "142615b813f083e3": "HTTP status",
   "5097e97ca9105f0b": "Attempts",
@@ -7242,8 +7242,8 @@
   "1a0b465bc6ae14a6": [["host"], " did not answer on any saved route."],
   "f5ab5f07f6647836": ["Connection profile ", ["connectionId"], " is unavailable."],
   "1b71a62f4551088c": ["Connection credential ", ["connectionId"], " is unavailable."],
-  "14c3786a3f156c23": [
-    "This address now runs a different T3 Code install (",
+  "7df17f8d666039c6": [
+    "This address now runs a different Codi install (",
     ["actual"],
     ", not ",
     ["expected"],
@@ -7270,7 +7270,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code on ", ["host"], " was too busy to answer."],
+  "05ccf589164adb17": ["Codi on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "The pairing details are invalid.",
   "f0d1a3ad1f6a872f": [
     "That address reaches ",
@@ -7280,8 +7280,8 @@
   "9e0bfb0117e752dd": "The environment URL is invalid.",
   "78b74c9039fcde9a": "Only saved bearer environments can be edited.",
   "3aebd53b885b54da": "The saved bearer credential is unavailable.",
-  "b621c5f18bf15dbe": ["Update T3 Code on ", ["host"], " manually; it cannot update itself."],
-  "eb5348123c451d7e": [["host"], " did not come back on a compatible T3 Code version."],
+  "4b15f05076daacd0": ["Update Codi on ", ["host"], " manually; it cannot update itself."],
+  "d983e642ddd64eeb": [["host"], " did not come back on a compatible Codi version."],
   "967e098b5f1cd486": "Available",
   "e5178e2feb17b236": "Connecting...",
   "fc6c336587b4276a": "Waiting for approval on the host",
@@ -7403,7 +7403,7 @@
   "95690dfe04bff138": ["Relay encountered an internal error (", ["reason"], ")."],
   "451052f59781a678": "Relay timed out before it finished the request (HTTP 504). Try again in a few minutes. If it keeps failing, copy the trace ID when you report it.",
   "cd1b7f7fe4209f60": ["Relay returned an unexpected HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Offline for a while, so its T3 Connect tunnel was removed. Start T3 Code on that computer and update it to the latest version to reconnect.",
+  "2a5a022a08f44cc5": "Offline for a while, so its T3 Connect tunnel was removed. Start Codi on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Could not load relay DPoP proof key.",
   "9516251633488486": "Relay DPoP access token exchange timed out.",
   "1860144bdea16f13": "Relay environment listing timed out.",
@@ -7774,12 +7774,12 @@
   "94e485621988ab44": ["Path: ", ["path"]],
   "ff56417bdb195448": ["Environment: ", ["environment"]],
   "d4c2ae84e841347e": ["This removes ", ["count"], " grouped project entries."],
-  "883dcb0264d65bf1": "Those threads and any archived threads are deleted from T3 Code. Provider sessions are kept.",
-  "f8991a490732b907": "Any archived threads are deleted from T3 Code. Provider sessions are kept.",
+  "0609e412795a9738": "Those threads and any archived threads are deleted from Codi. Provider sessions are kept.",
+  "21d69ee3c9cd8740": "Any archived threads are deleted from Codi. Provider sessions are kept.",
   "bebcd316dae945d9": "This removes only the project entries, not the files on disk.",
   "35dbd4fa0d95b57e": "Other entries in this grouped project are unaffected.",
   "0e54bead1984a4c7": "This action cannot be undone.",
-  "fc2ffe5f298d89fa": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen T3 Code.",
+  "72a9ef4c8bfc2356": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Codi.",
   "f35ed412353e4761": "The environment did not respond to the PR request.",
   "fbd8f6c6e68baa18": "The environment was removed.",
   "d08ccb18ce9f350f": "The environment HTTP connection is not ready.",
@@ -7841,7 +7841,7 @@
     "."
   ],
   "bea831d808c58a30": "Server update failed:",
-  "806f44c2bf6a1aa6": "T3 Code tools",
+  "a11219c0c7edcff3": "Codi tools",
   "4794fd5ae2302a97": [["count"], " always allowed"],
   "7d58eea9b7b3617b": "Could not synchronize environment data.",
   "1f18ce565b54190e": [
@@ -7956,7 +7956,13 @@
   "82aeb2358dc16045": ["Waiting on ", ["groups"]],
   "1bd9dfcadea4c554": ["Running ", ["groups"]],
   "5caab9cd43475707": ["Waiting on you · ", ["kind"]],
-  "ece450a743ee54dc": ["Waiting on you · ", { "i": 1, "v": "v" }],
+  "ece450a743ee54dc": [
+    "Waiting on you · ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3e1325a7c4923f84": "Needs you",
   "94d9357656f20c22": ["Waiting on you · ", ["tasks"]],
   "d0a56145cb89b208": "Waiting on a subagent",
@@ -8017,7 +8023,7 @@
   "86fd5e56fce46f08": "Configured hook",
   "983f531acc51c3c2": "Why am I being asked this?",
   "2f74dfe54d8347e3": "Full access skips approvals, but an ask rule in the agent's own settings matches this action, so it still asks. Remove or narrow that rule to stop these prompts.",
-  "ec72bcb7a2beb08b": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. T3 Code can't turn these off, so check the request and approve it if it's what you expect.",
+  "b09eba8755e6495e": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Codi can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -10044,15 +10050,15 @@
   "b6696b946a92478c": [["name"], " (setup, on settle)"],
   "28876a1af0f91aaf": [["name"], " (setup)"],
   "88cabe9d3d76aa3c": [["name"], " (on settle)"],
-  "1d532ae8b2574e59": [
+  "8e14d4493298c2e8": [
     "This prompt is longer than ",
     ["maxLength"],
-    " characters, so T3 Code did not open it."
+    " characters, so Codi did not open it."
   ],
-  "6c259b0d84925fb1": "This prompt had only hidden characters, so it may be malicious. T3 Code did not open it.",
-  "5ce2e1997e265e92": "This link names a pull request T3 Code cannot read.",
+  "bc57c540241d2c62": "This prompt had only hidden characters, so it may be malicious. Codi did not open it.",
+  "f87aa061114c88eb": "This link names a pull request Codi cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
-  "a1c2c8fb58478ef7": "This link names a repository T3 Code cannot read.",
+  "e9d6f02c3b443a76": "This link names a repository Codi cannot read.",
   "f6dd82054d2c8b75": [
     "After you stop, ",
     ["environment"],
@@ -10299,7 +10305,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Preview",
   "72204cfcf2944f48": "Mobile control surface for your live coding environments",
-  "4dff75c6cde64b6e": "T3 Code, Threads",
+  "86131d251f6e95d1": "Codi, Threads",
   "fef8fba3d31d6e90": ["Retry uploading ", ["name"]],
   "c487d01b5d9e8bf4": ["Uploading ", ["name"], ", ", ["percent"], "%"],
   "b7fc3c8b11777d62": ["Open ", ["name"]],
@@ -10977,7 +10983,7 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Helps the T3 Code team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About T3 Code > Diagnostics.",
+  "a18885760408e14d": "Helps the Codi team fix connection problems. Traces hold timings, error types, an ID for this app session, and the app version, never your threads, prompts, or code. You can change this in Settings > About Codi > Diagnostics.",
   "303f9e0e53a6ce33": ["Actions for ", ["environment"]],
   "380ac33a4ff9f22e": "Loading environments",
   "5db99c0d6e154509": "Connections on this device are managed in Settings.",
@@ -11136,14 +11142,14 @@
   "7464b878a45eda77": "Startup crash records are only kept in store and TestFlight builds.",
   "b769ecfb64585798": "Crash reports",
   "dc7bb245682702c3": "Send crash reports",
-  "e98d7b1583b5057c": [
+  "4b578a42a15fd290": [
     "When the app connects to a computer through ",
     ["product"],
-    ", it sends the T3 Code team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code."
+    ", it sends the Codi team how long each step took, any error type, an ID for this app session, and the app version. Traces never include your threads, prompts, or code."
   ],
   "93eb8ae0bf209025": "Reading crash log…",
   "4429ccae147b2b2f": "Paste the report into a GitHub issue. It contains the app version, the JavaScript error message, and the component stack. Error messages can quote values from the app, so read it over before sharing.",
-  "58df920ec2681250": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the T3 Code team. Each launch also sends startup timings. Reports carry a random ID for this install.",
+  "748586e4cda38f87": "When the app crashes or hits an error, it sends the error message, the stack trace, the app version, and the device model and OS version to the Codi team. Each launch also sends startup timings. Reports carry a random ID for this install.",
   "1dd993097b000338": "Could not display diff",
   "9f5803fbf9c4c9f2": "Try loading the diff view again.",
   "6303d25312581389": "Retry diff",
@@ -12986,7 +12992,7 @@
   ],
   "1f8486f9b5a75976": "Could not save usage access",
   "411d9136c9e0dae3": "Show agent usage?",
-  "b8621dc367f22530": "T3 Code reads these from each agent, system-wide. Pick which agents to allow.",
+  "a979c13da82921f9": "Codi reads these from each agent, system-wide. Pick which agents to allow.",
   "16d1331d666983ae": "You can change this for each agent in web or desktop Settings → Providers.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Allow",
@@ -13138,7 +13144,7 @@
   "7b24d6356be51736": "Start dictation",
   "6cd19936ba9f9f89": "Retry dictation",
   "136e886dfbe5951a": "The voice recorder isn’t ready. Try again.",
-  "8aa3e3ac3bbc5255": "Update T3 Code to transcribe on an environment.",
+  "5a7673e8d4a77517": "Update Codi to transcribe on an environment.",
   "60fbd9ca94b40a70": ["Reason for ", ["title"]],
   "5609160185fd6322": [
     "asked",
@@ -13453,7 +13459,14 @@
   "9f93cd2411723c4a": "Long-press a thread. Choose More → Add to group, or More → Group if already grouped. Forks and agent-started threads join automatically. Subagents stay separate.",
   "3842b7c563d94e76": "Long-press a thread. Under More (then Organize if shown), choose Add to group or Move to group. Forks and agent-started threads join automatically. Subagents stay separate.",
   "47cd1f3aafc890ef": [
-    ["count", "plural", { "one": [["shown"], " thread"], "other": [["shown"], " threads"] }]
+    [
+      "count",
+      "plural",
+      {
+        "one": [["shown"], " thread"],
+        "other": [["shown"], " threads"]
+      }
+    ]
   ],
   "5ca008b1629ffacb": ["Pull requests: ", ["count"]],
   "3e9a8eef15d24479": "Shows the group's threads.",
@@ -13481,9 +13494,9 @@
   "d026e4c5624bd14c": ["Pin ", ["title"]],
   "4b3c32488aeb6888": ["This device's session on ", ["host"], " expired"],
   "4f999b756625e3c9": ["This device's access to ", ["host"], " was revoked"],
-  "2c0262f6931c8c4d": ["T3 Code on ", ["host"], " did not receive this device's sign-in"],
+  "a4c5549dd05a6b34": ["Codi on ", ["host"], " did not receive this device's sign-in"],
   "96b19540d3b0d48b": "T3 Connect rejected this device's sign-in proof",
-  "133b5b6c6db541b9": ["T3 Code on ", ["host"], " rejected this device's sign-in proof"],
+  "499299b422586832": ["Codi on ", ["host"], " rejected this device's sign-in proof"],
   "99764ff16fb386f2": ["This device does not have permission to access ", ["host"]],
   "f121312ffb55e385": [
     "This device's session on ",
@@ -13536,8 +13549,8 @@
     ["host"],
     " that grants the needed permissions."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code on ",
+  "a13d26d813a6b460": [
+    "Codi on ",
     ["host"],
     " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
   ],
@@ -13615,7 +13628,7 @@
   "06159fe223ae0433": "Skip code blocks",
   "95be9183d2878d55": "Stop preview",
   "92d17671e6a4dff8": "Play preview",
-  "184c28e16922152d": "This is T3 Code. Your agent’s response is ready to read aloud.",
+  "79e38926a80ace3a": "This is Codi. Your agent’s response is ready to read aloud.",
   "8ed56457c94b3078": "Runs on the selected environment, so replies are read without leaving it.",
   "635dac88b4f0e978": ["Cancel ", ["name"], " download"],
   "f3df412f1662e110": [["percent"], "% downloaded"],
@@ -13853,12 +13866,12 @@
   "3191668c53a48a74": "Stop recording video",
   "b3e9819921187846": "Could not open the camera.",
   "ee904ce2d9eb12e8": "This image could not be loaded.",
-  "3b4425712658dc07": "Allow T3 Code to add photos in Settings.",
+  "b1dce2f46dc5bd1f": "Allow Codi to add photos in Settings.",
   "9cbfb8fc9be6b579": ["Watching pull requests ", ["references"]],
   "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment.",
   "a00650204a67f954": "Only an address T3 Connect found can be paired directly.",
   "3706b4712aa54731": "Connect to this environment before pairing directly.",
-  "19ec7f443ee94399": "Update T3 Code on this environment to pair directly.",
+  "293b37aa6ab3d10c": "Update Codi on this environment to pair directly.",
   "2f27f3ecb9bf8c15": ["The environment could not issue a pairing code: ", ["cause"]],
   "fdf05ae83a79abfe": "This environment is no longer saved.",
   "515cd49a93147b17": "This device could not sign the pairing request.",
@@ -13991,8 +14004,8 @@
   "36f90da0385c22bf": ["Connecting to ", ["target"], "…"],
   "a225a064cdcfc41a": [["target"], " has not approved this device yet."],
   "9a0dec0467a9d35e": ["Could not connect to ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " is not online in T3 Code."],
-  "8b02d3cdb4d6ac64": "Start T3 Code there, then reconnect to link without a pairing code.",
+  "5db31945ea3553a9": [["target"], " is not online in Codi."],
+  "76dc0d19ab63ef42": "Start Codi there, then reconnect to link without a pairing code.",
   "652e3e4292197762": "Only when a thread needs you",
   "c484a6192b725afd": "Approvals, questions and failures. Finished turns stay quiet.",
   "733b1f24386eec96": "Couldn't update notifications",
@@ -14115,11 +14128,11 @@
       }
     ]
   ],
-  "5743338afcf5b9ca": "Ask an agent in T3 Code to make a widget",
+  "6ae95ae36f996a16": "Ask an agent in Codi to make a widget",
   "16c8e9fab922a117": "This widget was deleted",
   "78ec8705c8d14b46": "Updated {time}",
   "90edb9eecfedfd91": "Home Screen widgets",
-  "ae51556a21bc11d2": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the T3 Code widget to your Home Screen and pick it.",
+  "68c637269bc6ed75": "Ask an agent for a widget, such as “a widget with my open PRs”. Then add the Codi widget to your Home Screen and pick it.",
   "c543325e531ea56f": "The connection dropped before the widgets loaded.",
   "4d7489f5c0d58939": "This environment's server does not support Home Screen widgets yet.",
   "1a6d5148c6afc7b2": "Loading widgets…",
@@ -14198,23 +14211,23 @@
   ],
   "6310de4b0aa9e385": ["Started a chat in ", ["project"], "."],
   "af14d98ea14638ce": ["Started ", ["title"], "."],
-  "96443cf98fb8d972": "T3 Code couldn't do that.",
-  "d1ff4e050cceab22": "That took too long, so T3 Code didn't do it. Try again.",
-  "62fbb03140bb2a52": "T3 Code couldn't read the project's branches. Try again.",
+  "2605f89d2ba4f87a": "Codi couldn't do that.",
+  "bb63b7dd787692b9": "That took too long, so Codi didn't do it. Try again.",
+  "de0cfe30973a9626": "Codi couldn't read the project's branches. Try again.",
   "f4b11cba3f95acdb": "Home Screen widget",
   "3de27c47288a73e8": "Loading widget…",
   "79660b93d914e497": "This widget was deleted.",
   "c9dfe145a351c5d0": "Home Screen widget",
   "2c8c9a369371dbc7": "Home Screen widgets aren't supported in this app.",
   "6759f4c70136add9": "Add to Home Screen",
-  "24efeff49e81ac53": [
-    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for T3 Code and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
+  "e4eb01033f50552a": [
+    "Touch and hold an empty spot on your Home Screen, tap Edit, then Add Widget. Search for Codi and add Custom Widget. Then touch and hold it, tap Edit Widget, and choose “",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "This widget couldn't load. Check that its environment is connected.",
-  "443675ffe9650859": [
-    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from T3 Code. Then choose “",
+  "7df95b97c289a24a": [
+    "Touch and hold an empty spot on your Home Screen, tap Widgets, and add Custom Widget from Codi. Then choose “",
     ["title"],
     "”."
   ],
