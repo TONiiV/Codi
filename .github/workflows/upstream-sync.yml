@@ -211,8 +211,14 @@ jobs:
           # A merge touches hundreds of test files; on 4 cores they take longer than the 900s default.
           CHECK_CHANGED_TIMEOUT: "3000"
         run: |
-          # Git can merge the lockfile without a conflict and still leave it missing entries.
-          vp install --fix-lockfile
+          set -o pipefail
+          # --fix-lockfile rejects the mobile app's vendored react-native-screens peer.
+          # Rebuild a broken merge from upstream's lockfile plus the fork's manifests.
+          if ! vp install --no-frozen-lockfile 2>&1 | tee "$RUNNER_TEMP/install.log"; then
+            grep -q 'ERR_PNPM_LOCKFILE_MISSING_DEPENDENCY' "$RUNNER_TEMP/install.log" || exit 1
+            git restore --source=upstream/main --worktree -- pnpm-lock.yaml
+            vp install --no-frozen-lockfile
+          fi
           git diff --quiet -- pnpm-lock.yaml \
             || git commit -qm "chore: repair the lockfile after the upstream merge" --no-verify -- pnpm-lock.yaml
           # New upstream copy arrives as "T3 Code". The rename also shrinks the byte budget.
