@@ -217,6 +217,15 @@ describe("GhosttyTerminalCore snapshots", () => {
     expect(core.selectionText()).toBe("end");
   });
 
+  it("maps points between viewport and screen across repeated conversions", async () => {
+    const core = await createCore();
+    core.write("a\r\nb\r\nc\r\nd\r\ne");
+    for (let attempt = 0; attempt < 2; attempt++) {
+      expect(core.viewportPointToScreen(1, 0)).toEqual({ x: 1, y: 2 });
+      expect(core.screenPointToViewport(3, 4)).toEqual({ x: 3, y: 2 });
+    }
+  });
+
   it("encodes Kitty keys with the keyboard layout active at keypress time", async () => {
     let layout = new Map([["KeyQ", "q"]]);
     const keyboard = Object.assign(new EventTarget(), {
@@ -313,6 +322,21 @@ describe("GhosttyTerminalCore snapshots", () => {
       underline: false,
       selected: false,
     });
+  });
+
+  it("rebuilds the grid to the new shape when the terminal grows and shrinks", async () => {
+    const core = await createCore();
+    core.write("ab\r\ncd");
+    const shape = () => {
+      const { rowData } = core.snapshot();
+      return { rows: rowData.length, cols: [...new Set(rowData.map((row) => row.cells.length))] };
+    };
+    expect(shape()).toEqual({ rows: 3, cols: [12] });
+    core.resize(20, 6, 8, 16);
+    expect(shape()).toEqual({ rows: 6, cols: [20] });
+    core.resize(5, 2, 8, 16);
+    expect(shape()).toEqual({ rows: 2, cols: [5] });
+    expect(core.snapshot().rowData.map((row) => row.text)).toEqual(["ab", "cd"]);
   });
 
   it("reads SGR 58 underline colors from RGB and palette indexes", async () => {
