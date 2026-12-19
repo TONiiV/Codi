@@ -141,7 +141,7 @@ const layer = (opened: Array<string>) =>
         PendingUploadOwners.layer,
         Layer.mock(AssetSigner.AssetSigner)({}),
         Layer.mock(ServerSecretStore.ServerSecretStore)({}),
-        Layer.mock(PullRequestService.PullRequestService)({}),
+        Layer.mock(PullRequestService.PullRequestService)({ pollsChecks: () => false }),
         Layer.mock(GitManager.GitManager)({}),
         Layer.mock(PullRequestReviewGuideService.PullRequestReviewGuideService)({}),
         Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
