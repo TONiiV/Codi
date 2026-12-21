@@ -123,6 +123,7 @@
       },
       "locked": true
     },
+    "telescope": { "value": { "runRetentionDays": 90 }, "locked": true },
     "textGenerationModelSelection": {
       "value": {
         "instanceId": "codex",
@@ -163,6 +164,7 @@
         "codex",
         "claudeAgent",
         "cursor",
+        "deepseek",
         "fx",
         "opencode",
         "antigravity",
