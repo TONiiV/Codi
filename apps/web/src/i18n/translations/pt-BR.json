@@ -23135,7 +23135,7 @@
   "8b883c038d6b98a6": "Não foi possível rejeitar a máquina",
   "d87189f4efe88d9a": "Tente novamente em instantes.",
   "cd54512f1e4f9f95": "Máquinas aguardando entrada",
-  "cd891a3b9fcce2ec": [
+  "e1ad0882c4e501f7": [
     "Informado: ",
     {
       "i": 1,
@@ -23829,11 +23829,21 @@
     " nas configurações de Controle de versão."
   ],
   "a21254b9f28477f8": ["Conta do ", ["label"], " para ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Padrão (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Padrão (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Padrão",
   "9074ac3bf0bf490a": [
     "Este login não está mais conectado, então ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " usa a conta padrão."
   ],
   "4e1b110c75783939": "Remover substituição",

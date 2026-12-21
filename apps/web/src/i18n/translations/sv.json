@@ -17736,7 +17736,7 @@
   "b9c4c7d3dfe7987e": "Klientregistrering",
   "e97d4e7821636f8b": "Sparat. Skriv för att ersätta det.",
   "29dd981bf838aad1": "Bara om klienten har en",
-  "a09e9567c6f08d66": ["T3 Code behåller inte de här inställningarna: ", ["settings"], "."],
+  "a09e9567c6f08d66": ["Codi behåller inte de här inställningarna: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Huvudnamn",
   "1894118c5ac15892": "Variabelnamn",
   "3bcdb4aa83c99ebf": "Värde",
@@ -22963,7 +22963,7 @@
   "8b883c038d6b98a6": "Det gick inte att avvisa datorn",
   "d87189f4efe88d9a": "Försök igen om en stund.",
   "cd54512f1e4f9f95": "Datorer som väntar på att ansluta",
-  "cd891a3b9fcce2ec": [
+  "e1ad0882c4e501f7": [
     "Rapporterat: ",
     {
       "i": 1,
@@ -23653,11 +23653,21 @@
     " i inställningarna för versionshantering."
   ],
   "a21254b9f28477f8": [["label"], "-konto för ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Standard (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Standard (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Standard",
   "9074ac3bf0bf490a": [
     "Den här inloggningen är inte längre inloggad, så ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " använder standardkontot."
   ],
   "4e1b110c75783939": "Ta bort åsidosättning",

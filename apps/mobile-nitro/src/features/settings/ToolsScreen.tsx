@@ -319,8 +319,8 @@ function McpServerRow(props: {
     const confirmed = await confirmAlert({
       title: m(msg`Remove ${{ server: server.name }}?`),
       message: http
-        ? m(msg("T3 Code signs out unless another configuration uses this sign-in."))
-        : m(msg("Agents stop getting it from T3 Code.")),
+        ? m(msg("Codi signs out unless another configuration uses this sign-in."))
+        : m(msg("Agents stop getting it from Codi.")),
       confirmTitle: m(msg("Remove")),
       destructive: true,
     });
@@ -449,7 +449,7 @@ function AgentMcpServerSection(props: {
     />,
   ];
   const footer = [
-    m(msg("Servers from your agents' own configs. Add one to T3 Code from web or desktop.")),
+    m(msg("Servers from your agents' own configs. Add one to Codi from web or desktop.")),
     props.lockedReason,
   ]
     .filter((line) => line !== undefined)

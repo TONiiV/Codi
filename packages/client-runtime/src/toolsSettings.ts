@@ -310,18 +310,18 @@ export function mcpServerNoteCopy(
     case "signed-in-turned-off":
       return {
         label: msg({ context: "MCP server status" })`Turned off`,
-        detail: msg("Turned off in settings. T3 Code still holds its sign-in."),
+        detail: msg("Turned off in settings. Codi still holds its sign-in."),
       };
     case "signed-in-local":
       return {
         label: msg({ context: "MCP server runs locally as a command" })`Local`,
-        detail: msg("Runs on this machine. T3 Code still holds its sign-in."),
+        detail: msg("Runs on this machine. Codi still holds its sign-in."),
       };
     case "signed-in-insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
         detail: msg(
-          "Plain HTTP to another machine; T3 Code won't send it a sign-in. T3 Code still holds its sign-in.",
+          "Plain HTTP to another machine; Codi won't send it a sign-in. Codi still holds its sign-in.",
         ),
       };
     case "unreachable":
@@ -351,7 +351,7 @@ export function mcpServerNoteCopy(
     case "insecure":
       return {
         label: msg({ context: "MCP server uses unencrypted HTTP" })`Plain HTTP`,
-        detail: msg("Plain HTTP to another machine; T3 Code won't send it a sign-in."),
+        detail: msg("Plain HTTP to another machine; Codi won't send it a sign-in."),
       };
     case "turned-off":
       return {

@@ -267,8 +267,8 @@ function McpServerRow(props: {
       title: gt`Remove ${{ server: server.name }}?`,
       message:
         config?.transport.type === "http"
-          ? gt`T3 Code signs out unless another configuration uses this sign-in.`
-          : gt`Agents stop getting it from T3 Code.`,
+          ? gt`Codi signs out unless another configuration uses this sign-in.`
+          : gt`Agents stop getting it from Codi.`,
       confirmText: gt`Remove`,
       destructive: true,
       onConfirm: () =>
@@ -329,7 +329,7 @@ function McpServerRow(props: {
         <RowAction
           key="turn-on"
           label={gt({ context: "lets agents load an MCP server again" })`Turn on`}
-          accessibilityLabel={gt`Turn ${{ server: server.name }} back on for agents in T3 Code`}
+          accessibilityLabel={gt`Turn ${{ server: server.name }} back on for agents in Codi`}
           disabled={busy || !props.canEdit}
           onPress={() =>
             void run(() =>
@@ -347,7 +347,7 @@ function McpServerRow(props: {
         <RowAction
           key="remove"
           label={gt`Remove`}
-          accessibilityLabel={gt`Remove ${{ server: server.name }} from T3 Code`}
+          accessibilityLabel={gt`Remove ${{ server: server.name }} from Codi`}
           tone="danger"
           disabled={busy || !props.canEdit}
           onPress={remove}
@@ -415,13 +415,13 @@ function AgentMcpServerSection(props: {
   const turnOnAction = (name: string) => (
     <RowAction
       label={gt({ context: "lets agents load an MCP server again" })`Turn on`}
-      accessibilityLabel={gt`Turn ${{ server: name }} back on for agents in T3 Code`}
+      accessibilityLabel={gt`Turn ${{ server: name }} back on for agents in Codi`}
       disabled={!props.canSwitch}
       onPress={() => void turnOn(name)}
     />
   );
   const footer = [
-    gt`Servers from your agents' own configs. Add one to T3 Code from web or desktop.`,
+    gt`Servers from your agents' own configs. Add one to Codi from web or desktop.`,
     props.lockedReason,
   ]
     .filter((line) => line !== undefined)
