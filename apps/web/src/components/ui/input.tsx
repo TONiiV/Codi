@@ -44,6 +44,7 @@ function Input({
       <input
         className={inputClassName}
         data-slot="input"
+        dir={font === "mono" ? "ltr" : "auto"}
         size={typeof size === "number" ? size : undefined}
         style={nativeStyle}
         {...(nativeInputProps as React.ComponentProps<"input">)}
@@ -54,6 +55,7 @@ function Input({
       <InputPrimitive
         className={inputClassName}
         data-slot="input"
+        dir={font === "mono" ? "ltr" : "auto"}
         size={typeof size === "number" ? size : undefined}
         {...props}
       />
