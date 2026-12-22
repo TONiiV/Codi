@@ -2,15 +2,15 @@ import type { Messages } from "./en";
 
 export const ptBR: Messages = {
   layout: {
-    defaultTitle: "T3 Code",
-    defaultDescription: "T3 Code. O melhor jeito de gerenciar seus agentes.",
+    defaultTitle: "Codi",
+    defaultDescription: "Codi. O melhor jeito de gerenciar seus agentes.",
     socialImageAlt:
-      "T3 Code: o melhor jeito de gerenciar seus agentes. Claude Code, Codex, OpenCode, Grok Build, Muse Code, Antigravity",
-    homeLabel: "Página inicial do T3 Code",
+      "Codi: o melhor jeito de gerenciar seus agentes. Claude Code, Codex, OpenCode, Grok Build, Muse Code, Antigravity",
+    homeLabel: "Página inicial do Codi",
     docs: "Docs",
     webApp: "App web",
     download: "Baixar",
-    starsLabel: "Dê uma estrela ao T3 Code no GitHub, {stars} estrelas",
+    starsLabel: "Dê uma estrela ao Codi no GitHub, {stars} estrelas",
     githubStars: "{stars} estrelas no GitHub",
     language: "Idioma",
     mitLicensed: "Licença MIT",
@@ -21,10 +21,10 @@ export const ptBR: Messages = {
     security: "Segurança",
   },
   home: {
-    title: "T3 Code | O melhor jeito de gerenciar seus agentes",
-    description: "T3 Code. O melhor jeito de gerenciar seus agentes.",
+    title: "Codi | O melhor jeito de gerenciar seus agentes",
+    description: "Codi. O melhor jeito de gerenciar seus agentes.",
     heroTitle: ["O melhor jeito", "de gerenciar", "seus agentes."],
-    heroSub: "Feito para seus computadores, seus agentes e {subs}. O T3 Code funciona com tudo.",
+    heroSub: "Feito para seus computadores, seus agentes e {subs}. O Codi funciona com tudo.",
     heroSubs: "suas assinaturas",
     downloadForMac: "Baixar para macOS",
     downloadForWindows: "Baixar para Windows",
@@ -35,13 +35,12 @@ export const ptBR: Messages = {
     heroSource: "Roube nosso código",
     appOfTheYear: "App do ano",
     sourceLink: "Roube nosso código (legalmente)",
-    screenshotAlt:
-      "T3 Code executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
+    screenshotAlt: "Codi executando subagentes do Claude, Codex, Muse e Gemini em uma mesma thread",
     endorsementsTitle: "Tolerado por mais de {users} devs",
     harnessTitle: ["Traga sua própria", "assinatura."],
     googleSignIn: "Login com Google",
     browserSignIn: "Login no navegador",
-    phoneAlt: "T3 Code em um celular com threads de agentes de três máquinas",
+    phoneAlt: "Codi em um celular com threads de agentes de três máquinas",
     phonesTitle: ["Nosso app ganha prêmios,", "os deles ainda carregam"],
     phoneCaptions: {
       threads: "Todos os agentes e máquinas em uma só caixa de entrada.",
@@ -74,11 +73,11 @@ export const ptBR: Messages = {
     ctaTitle: ["Seus agentes merecem", "mais do que um terminal."],
   },
   download: {
-    title: "Baixe o T3 Code para macOS, Windows e Linux | T3 Code",
+    title: "Baixe o Codi para macOS, Windows e Linux | Codi",
     description:
-      "Baixe o app oficial de desktop do T3 Code para macOS, Windows ou Linux, ou os apps para iOS e Android. t3.codes é o único site oficial de download.",
+      "Baixe o app oficial de desktop do Codi para macOS, Windows ou Linux, ou os apps para iOS e Android. t3.codes é o único site oficial de download.",
     breadcrumb: "Baixar",
-    heading: "Baixar o T3 Code",
+    heading: "Baixar o Codi",
     channelLabel: "Canal de versões",
     stable: "Estável",
     nightly: "Nightly",
