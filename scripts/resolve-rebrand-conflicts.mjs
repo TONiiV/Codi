@@ -2,8 +2,8 @@
 
 // During an upstream merge, resolves the conflicts that exist only because the fork renamed
 // "T3 Code" to "Codi" on lines upstream also changed: it merges again with the fork's rename
-// undone, then renames the result. A file is taken only when that merge is clean and undoing the
-// rename is lossless, so real conflicts are left for the next step. Prints the files it resolved.
+// undone, then renames the result. Only GT catalogs may take incoming conflict hunks.
+// Prints the files it resolved.
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeOS from "node:os";
@@ -34,11 +34,21 @@ for (const file of conflicted) {
   for (const [name, text] of Object.entries(paths)) {
     NodeFS.writeFileSync(NodePath.join(scratch, name), text);
   }
+  // Undoing the rename leaves GT's hashed keys changed. Favor incoming text only in
+  // conflicting hunks so the fork's other translations survive the subsequent rekey.
+  const catalog = /^apps\/(web|mobile|desktop)\/src\/i18n\/translations\/[^/]+\.json$/.test(file);
   const merged = git(
-    ["merge-file", "-p", ...["ours", "base", "theirs"].map((name) => NodePath.join(scratch, name))],
+    ["merge-file", "-p", ...(catalog ? ["--theirs"] : []), "ours", "base", "theirs"],
     { cwd: scratch },
   );
   if (merged.status !== 0) continue;
+  if (catalog) {
+    try {
+      JSON.parse(merged.stdout);
+    } catch {
+      continue;
+    }
+  }
   NodeFS.writeFileSync(file, renameText(file, merged.stdout));
   git(["add", "--", file]);
   console.log(file);
