@@ -202,6 +202,7 @@ function SideChatButton({ task }: { task: Telescope.Task }) {
           const opened = await sideChat.open({
             text: prompt,
             attachments: [],
+            draftAttachments: [],
             titleSeed: task.title,
           });
           setPending(false);
