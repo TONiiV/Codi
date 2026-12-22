@@ -10490,6 +10490,7 @@
   "5a9071da109c45cb": "That theme file is not valid JSON.",
   "891e0ec4c7b45484": "VS Code theme",
   "a7bcc4ed3e4e3383": "That VS Code theme has no \"editor.background\" color, so there is nothing to build a palette from.",
+  "9830bf58be3a4ae8": "Telescope",
   "816a5b426cba009e": "Archive",
   "16da8b4d8924a6a2": "Chat",
   "e16a5f04ad34bea6": "Edit scheduled task",

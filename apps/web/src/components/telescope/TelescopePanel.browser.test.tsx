@@ -56,22 +56,24 @@ vi.mock(import("../../state/session"), async (original) => ({
   ...(await original()),
   readEnvironmentScope: (() => true) as never,
 }));
-vi.mock(import("../files/projectFilesQueryState"), async (original) => ({
-  ...(await original()),
-  confirmProjectFileQueryData: () => true,
-}));
 // The stand-in holds the real save session, as the real panel's editor does for an open file.
 vi.mock("../files/FilePreviewPanel", async () => {
   const { changeFileSaveSession, useFileSaveSession } = await import("../files/fileSaveSessions");
+  const { setProjectFileQueryData } = await import("../files/projectFilesQueryState");
   type Target = Parameters<typeof changeFileSaveSession>[0];
   function Editor(props: {
     target: Target;
     pending: boolean;
     onPendingChange: Parameters<typeof useFileSaveSession>[1];
   }) {
-    useFileSaveSession(props.target, props.onPendingChange);
+    const { target } = props;
+    useFileSaveSession(target, props.onPendingChange);
+    function edit() {
+      setProjectFileQueryData(target.environmentId, target.cwd, target.relativePath, "draft", "");
+      changeFileSaveSession(target, "draft");
+    }
     return (
-      <button type="button" onClick={() => changeFileSaveSession(props.target, "draft")}>
+      <button type="button" onClick={edit}>
         {props.pending ? "edit (unsaved)" : "edit"}
       </button>
     );
