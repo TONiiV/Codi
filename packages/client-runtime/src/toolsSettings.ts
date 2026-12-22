@@ -368,7 +368,7 @@ export function mcpServerNoteCopy(
         return {
           label: msg({ context: "MCP server status" })`Untrusted certificate`,
           detail: msg(
-            "T3 Code couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the T3 Code server.",
+            "Codi couldn't verify the MCP server's TLS certificate when checking for sign-in. If you use a private CA, set NODE_EXTRA_CA_CERTS to its PEM file and restart the Codi server.",
           ),
         };
       }

@@ -1843,7 +1843,7 @@ const BROWSER_MCP_START =
 /**
  * Codex saves a server's tool list under its env and then starts it only when an agent calls it,
  * but a thread's id in the env hides that list from every other thread. These two never read the
- * id. All others keep it: servers made for T3 Code read it, and it ties a dev server that one of
+ * id. All others keep it: servers made for Codi read it, and it ties a dev server that one of
  * them starts to its thread.
  */
 const isBrowserMcpServer = (server: { readonly command?: unknown; readonly args?: unknown }) =>

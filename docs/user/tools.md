@@ -90,7 +90,7 @@ This applies to servers in Settings → Tools and your user `~/.claude.json`. If
 manages MCP servers, your settings allow or deny specific servers, or your project sets `env`
 in Claude settings, Claude handles startup. The same applies when launch flags change which
 servers or settings Claude loads. Claude starts user commands with variable references so
-expanded values stay off disk. For other user commands, T3 Code keeps Claude's startup rules
+expanded values stay off disk. For other user commands, Codi keeps Claude's startup rules
 in a private settings file until Claude exits.
 
 Project and plugin servers stay with Claude. A subagent that uses the exact same command and
