@@ -1295,7 +1295,6 @@ function useChatMarkdownState(
             ? null
             : panelPath
         }
-        line={fileLinkMeta.line}
         label={fileLinkLabel(
           {
             path: fileLinkMeta.filePath,
