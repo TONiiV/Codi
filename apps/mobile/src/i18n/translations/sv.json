@@ -210,7 +210,7 @@
   "82bcca755b3375da": "Förhandsgranskningstunneln är avstängd där, så dess lokala servrar öppnas bara i den strömmade webbläsaren.",
   "02149a5e94cf92b9": "Den här enheten kan inte öppna localhost-sidor",
   "01e9eeba94f16e47": [["reason"], " Du kan fortfarande använda den strömmade webbläsaren för den här fliken."],
-  "dfeb121b3d5b58c6": ["Uppdatera Codi på ", ["environment"]],
+  "421a1fcaeeb06efd": ["Uppdatera Codi på ", ["environment"]],
   "75468727bc97f171": ["Inte ansluten till ", ["environment"]],
   "ef0966762e0bc8a2": ["Kan inte nå ", ["host"]],
   "5eb995bad659a2dd": [["environment"], " kör en version av Codi som inte kan öppna sina localhost-sidor på den här enheten. Uppdatera den där och försök sedan igen."],
