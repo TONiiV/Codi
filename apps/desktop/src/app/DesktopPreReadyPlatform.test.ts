@@ -195,7 +195,7 @@ describe("DesktopPreReadyPlatform", () => {
     vi.stubEnv("VITE_DEV_SERVER_URL", "");
     getSwitchValueMock.mockReturnValue("");
     const execPath = process.execPath;
-    process.execPath = "/opt/T3 Code (Beta)/t3code";
+    process.execPath = "/opt/Codi (Beta)/t3code";
     readlinkSyncMock.mockReturnValue(process.execPath);
 
     return Effect.scoped(

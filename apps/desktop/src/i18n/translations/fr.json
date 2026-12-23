@@ -7,7 +7,7 @@
   "a1f25b9eb19f653d": ["Impossible de passer à ", ["requestedApp"]],
   "e596d72661bcd5cc": "Vérifiez que l’application est toujours installée et que vous avez l’autorisation de l’ouvrir.",
   "bc6141a0927f0417": ["Après ce message, ", ["runningApp"], " se fermera. Ouvrez ", ["requestedApp"], " vous-même pour continuer."],
-  "64e0499bb84f2dbc": "Saisissez l’URL racine d’un serveur de développement Codi actif sur cet appareil, votre réseau local ou votre tailnet.",
+  "60f2fff399ee3678": "Saisissez l’URL racine d’un serveur de développement Codi actif sur cet appareil, votre réseau local ou votre tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
@@ -25,7 +25,7 @@
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
-  "c7854618856ecd2f": ["Version ", ["version"], ". Codi réessaie en arrière-plan. Journaux : ", ["logDir"]],
+  "f50a6c956aab715e": ["Version ", ["version"], ". Codi réessaie en arrière-plan. Journaux : ", ["logDir"]],
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
   "d8af85e0533c24ff": "Codi utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
@@ -36,9 +36,9 @@
     ["flag"],
     "` à chaque commande. Rouvrez ensuite Codi. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
   ],
-  "da633553704329ef": ["Le service en arrière-plan de Codi utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Codi. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
-  "8d2a42527fff502b": ["Le service en arrière-plan de Codi utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Codi. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
-  "57a607f86f2e172e": [
+  "1bd1a8ed4ed5567a": ["Le service en arrière-plan de Codi utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], ", version ", ["version"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Codi. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "dd06a918ab6ac3bb": ["Le service en arrière-plan de Codi utilise ce home T3 (PID ", ["pid"], ", port ", ["port"], "). Arrêtez-le avec `", ["command"], "`, puis rouvrez Codi. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."],
+  "77d62b223599cd6f": [
     "Un autre serveur Codi (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
     ["pid"],
     ", port ",

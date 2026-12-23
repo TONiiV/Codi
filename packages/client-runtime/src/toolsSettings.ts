@@ -220,12 +220,12 @@ export async function removeMcpServer(
 export function removeMcpServerCopy(source: McpServerSource): string {
   if (source === "agent") {
     return msg(
-      "Agents in T3 Code will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
+      "Agents in Codi will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
     );
   }
   return source.transport.type === "http"
-    ? msg("T3 Code signs out unless another configuration uses this sign-in.")
-    : msg("Agents stop getting it from T3 Code.");
+    ? msg("Codi signs out unless another configuration uses this sign-in.")
+    : msg("Agents stop getting it from Codi.");
 }
 
 /**
