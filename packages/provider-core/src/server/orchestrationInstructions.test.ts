@@ -192,7 +192,7 @@ describe("T3 device instructions", () => {
     });
     assert.equal(stripT3PromptInstructions(wrappedOrch), "Run tests.");
 
-    const instructionsFirst = `<t3_code_instructions>\n## T3 Code interaction mode: Default\n</t3_code_instructions>\n\n<user_request>\nOld turn.\n</user_request>`;
+    const instructionsFirst = `<t3_code_instructions>\n## Codi interaction mode: Default\n</t3_code_instructions>\n\n<user_request>\nOld turn.\n</user_request>`;
     assert.equal(stripT3PromptInstructions(instructionsFirst), "Old turn.");
     const quotesEnvelope = t3AcpPromptWithInstructions({
       prompt: `${wrappedAcp}\nWhat is this?`,
@@ -205,11 +205,11 @@ describe("T3 device instructions", () => {
     });
     assert.equal(stripT3PromptInstructions(quotesEnvelope), `${wrappedAcp}\nWhat is this?`);
     for (const own of [
-      "<user_request>\nHi\n</user_request>\n\n<t3_code_instructions>\n## T3 Code interaction mode: default\nWhy is this present?\n</t3_code_instructions>",
+      "<user_request>\nHi\n</user_request>\n\n<t3_code_instructions>\n## Codi interaction mode: default\nWhy is this present?\n</t3_code_instructions>",
       "<user_request>\nMine\n</user_request>\n\n<t3_code_instructions>\nMine too\n</t3_code_instructions>",
       `${wrappedAcp}\nWhat is this?</runtime_info>`,
       wrappedAcp.replace("\n</t3_code", "\nWhy did you run this command?\n</t3_code"),
-      wrappedAcp.replace("\n\n[T3 Code ", "\nWhy did you run this command?\n\n[T3 Code "),
+      wrappedAcp.replace("\n\n[Codi ", "\nWhy did you run this command?\n\n[Codi "),
     ]) {
       assert.equal(stripT3PromptInstructions(own), own);
     }
