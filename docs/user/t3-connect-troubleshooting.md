@@ -30,13 +30,13 @@ The tunnel is up, but Codi didn't respond on `127.0.0.1` (crashed, starting up, 
 
 Restart Codi on the host (`t3 service restart` for a background service) and run `t3 connect status`.
 
-## T3 Code on the host returned an error
+## Codi on the host returned an error
 
 The host answered but couldn't complete the request. A full disk on the host is one cause.
 
 1. Check that the host has free disk space.
-2. Restart T3 Code on the host (`t3 service restart` for a background service).
-3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in T3 Code's log on the host.
+2. Restart Codi on the host (`t3 service restart` for a background service).
+3. If it keeps failing, copy the diagnostics from **Details** and look for the trace ID in Codi's log on the host.
 
 ## The T3 Connect address does not resolve or answer
 

@@ -46,7 +46,7 @@ Turn on **Automatically update provider CLIs** (**Automatic updates** on mobile)
 
 ## Mobile updates
 
-- Update connected environments and providers from **Settings → Environments** on mobile. A provider's own page in **Settings → Providers** can also install a recommended version and copy the update command, and **Update all** at the top of **Providers** updates every provider that is behind on the environments you have selected. It leaves out environments you can only view and installations T3 Code can't update itself, and it is hidden while a project is selected.
+- Update connected environments and providers from **Settings → Environments** on mobile. A provider's own page in **Settings → Providers** can also install a recommended version and copy the update command, and **Update all** at the top of **Providers** updates every provider that is behind on the environments you have selected. It leaves out environments you can only view and installations Codi can't update itself, and it is hidden while a project is selected.
 - Update the mobile app via the App Store or Google Play (background over-the-air updates apply on next app switch and preserve drafts/queued messages).
 - When a newer store release has been out for about half a day and your device has not installed it, the thread list shows **Update available**. Dismissing it hides that release; **Settings → About** keeps the link.
 
@@ -63,7 +63,7 @@ Turn on **Automatically update provider CLIs** (**Automatic updates** on mobile)
 
 ### Update refused: old service launcher
 
-An app update replaces the server process, but an older background service launcher keeps running until the service restarts. Launchers from before `0.1.17-nightly.20261217.6373` (or launchers whose version cannot be verified) can damage the database if an update rolls back, so T3 Code refuses the remote update and leaves everything running unchanged.
+An app update replaces the server process, but an older background service launcher keeps running until the service restarts. Launchers from before `0.1.17-nightly.20261217.6373` (or launchers whose version cannot be verified) can damage the database if an update rolls back, so Codi refuses the remote update and leaves everything running unchanged.
 
 #### If the error gives a `t3 service restart` command
 
@@ -86,7 +86,7 @@ First, identify the T3 home directory (`<T3 home>`) and database path for the se
 
 Then follow these steps in order:
 
-1. **Disconnect all T3 Code SSH environments for this home** on every desktop before stopping the service. Keep them disconnected on every desktop until recovery is complete, so a desktop SSH environment does not reconnect and start another server against the same database while the service is stopped. Regular SSH terminals can stay open.
+1. **Disconnect all Codi SSH environments for this home** on every desktop before stopping the service. Keep them disconnected on every desktop until recovery is complete, so a desktop SSH environment does not reconnect and start another server against the same database while the service is stopped. Regular SSH terminals can stay open.
 2. **Stop the running service** while keeping its service definition installed:
    - If you started `__service-launcher` in the foreground, press `Ctrl-C` in its terminal.
    - **Linux**: Run `systemctl --user stop t3code.service`. Keep the unit installed.
@@ -107,7 +107,7 @@ Then follow these steps in order:
      Copy-Item "$HOME\.t3\userdata\statev2.sqlite*" "$HOME\t3-backup\" -ErrorAction Stop
      ```
    Use a new backup directory name if `t3-backup` already exists so you never overwrite an earlier backup or mix `-wal` files from different runs. Verify that the main database file and any `-wal` and `-shm` files beside it were copied.
-5. **Run the update in a fresh terminal outside T3 Code** (a fresh PowerShell window on Windows):
+5. **Run the update in a fresh terminal outside Codi** (a fresh PowerShell window on Windows):
    - **Linux / macOS**:
      ```sh
      t3 update --yes --base-dir ~/.t3
@@ -117,4 +117,4 @@ Then follow these steps in order:
      t3 update --yes --base-dir "$HOME\.t3"
      ```
    Replace `~/.t3` / `$HOME\.t3` with your `<T3 home>` so an outside shell's `T3CODE_HOME` cannot redirect the update. Pass `--channel nightly` if this host tracks Nightly, or pass an exact release (`t3 update <version> --yes --base-dir <T3 home>`).
-6. **Check and repair the service**: With the updated `t3` CLI and the same `--base-dir`, check `t3 service status --base-dir <T3 home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `t3 service install --base-dir <T3 home>`. Once the service is running again, you can reconnect the T3 Code SSH environments from step 1.
+6. **Check and repair the service**: With the updated `t3` CLI and the same `--base-dir`, check `t3 service status --base-dir <T3 home>`. If the service is stopped, disabled, or missing (including on Windows after disabling the Task Scheduler task), run `t3 service install --base-dir <T3 home>`. Once the service is running again, you can reconnect the Codi SSH environments from step 1.

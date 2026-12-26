@@ -90,7 +90,7 @@ export interface NewProviderOption extends Pick<
 
 const CHATGPT_KEY = "chatgpt";
 
-/** Codex on a ChatGPT account, with a runtime T3 Code installs and signs in itself. */
+/** Codex on a ChatGPT account, with a runtime Codi installs and signs in itself. */
 const CHATGPT_OPTION: NewProviderOption = {
   key: CHATGPT_KEY,
   driverKind: CODEX_DRIVER,
@@ -569,9 +569,7 @@ function missingProviderProgramsNote(
       ? msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can install it there when you sign in.`
       : msg`${{ provider }} isn't installed on ${{ environments: labels }}. You can add it now, and it works there once it is.`;
   }
-  return unchecked
-    ? msg`T3 Code checks whether ${{ provider }} is installed once you add it.`
-    : null;
+  return unchecked ? msg`Codi checks whether ${{ provider }} is installed once you add it.` : null;
 }
 
 /**
@@ -920,7 +918,7 @@ export function newProviderNameProblem(
   return resolveProviderInstanceDisplayName({ instanceId, driver, displayName: name }) === name
     ? null
     : resolve(
-        msg`T3 Code uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
+        msg`Codi uses the name ${{ name }} for the provider itself. Choose another one for this account.`,
       );
 }
 
@@ -1155,7 +1153,7 @@ export function newProviderEnvironmentNote(
 
 /**
  * What the sign-in step shows for an environment the provider was just added to: its account, if
- * T3 Code can sign it in, and how it is doing, if it can't or an agent failed its checks.
+ * Codi can sign it in, and how it is doing, if it can't or an agent failed its checks.
  */
 export function newProviderSignIn(
   { providers }: Pick<ProvidersEnvironment, "providers">,

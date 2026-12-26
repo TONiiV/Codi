@@ -133,7 +133,7 @@ function headline(
     case "relay_error":
       return resolve(msg("T3 Connect returned an error"));
     case "server_error":
-      return resolve(msg`T3 Code on ${{ host }} returned an error`);
+      return resolve(msg`Codi on ${{ host }} returned an error`);
     case "tunnel_pending":
       return resolve(msg`${{ host }}'s tunnel is still being set up`);
     case "tunnel_not_enabled":
@@ -280,9 +280,9 @@ function steps(
       ];
     case "server_error":
       return [
-        resolve(msg`Retry. If it keeps failing, restart T3 Code on ${{ host }}.`),
+        resolve(msg`Retry. If it keeps failing, restart Codi on ${{ host }}.`),
         resolve(
-          msg`If that doesn't help, copy the diagnostics and check T3 Code's log on ${{ host }} for the trace ID.`,
+          msg`If that doesn't help, copy the diagnostics and check Codi's log on ${{ host }} for the trace ID.`,
         ),
       ];
     case "tunnel_not_enabled":

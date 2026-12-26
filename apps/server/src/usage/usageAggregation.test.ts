@@ -278,7 +278,7 @@ describe("makeUsageDayFormatter", () => {
   });
 });
 
-it("counts a forked session's shared usage once, as T3 Code's when it ran either fork", () => {
+it("counts a forked session's shared usage once, as Codi's when it ran either fork", () => {
   const aggregator = new UsageAggregator({
     timeZone: "UTC",
     sinceDay: "2026-08-01",

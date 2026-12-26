@@ -364,7 +364,7 @@ interface ProviderSpend {
 /** What one computer's own history adds up to. Environments that read the same folder are one. */
 export interface ComputerUsage {
   readonly environmentIds: ReadonlyArray<EnvironmentId>;
-  /** Only providers whose history could be read, even if there was none, and the part T3 Code ran. */
+  /** Only providers whose history could be read, even if there was none, and the part Codi ran. */
   readonly spend: ReadonlyMap<UsageProviderKind, ProviderSpend>;
 }
 
