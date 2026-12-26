@@ -12,9 +12,6 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /** Bump for incompatible UsageSummary changes; skipped unknown array variants need no bump. */
 export const USAGE_CONTRACT_VERSION = 7 as const;
 
-/** Clients that send no contractVersion reject anything newer than this, so servers answer them with it. */
-export const USAGE_UNVERSIONED_CLIENT_CONTRACT_VERSION = 6 as const;
-
 export const USAGE_MERGE_COMPATIBLE_SINCE = 4 as const;
 
 /** Servers before this version send buckets without a projectId. */

@@ -1090,12 +1090,12 @@ function EditableFileSurface({
   const messages = useMessages();
   const addReviewComment = useComposerDraftStore((store) => store.addReviewComment);
   const removeReviewComment = useComposerDraftStore((store) => store.removeReviewComment);
-  const reviewComments = useComposerDraftStore(
+  const draftReviewComments = useComposerDraftStore(
     (store) => store.getComposerDraft(composerDraftTarget)?.reviewComments ?? EMPTY_REVIEW_COMMENTS,
   );
-  const promptCommentIds = new Set(reviewComments.map((comment) => comment.id));
+  const promptCommentIds = new Set(draftReviewComments.map((comment) => comment.id));
   const [lineAnnotations, setLineAnnotations] = useState<FileCommentLineAnnotation[]>(() =>
-    restoreFileCommentAnnotations(reviewComments, relativePath, contents),
+    restoreFileCommentAnnotations(draftReviewComments, relativePath, contents),
   );
   const [selectionOverride, setSelectionOverride] = useState<FileSelectionOverride | null>(null);
   const selectedRange =

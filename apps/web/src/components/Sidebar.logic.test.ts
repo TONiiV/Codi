@@ -35,7 +35,6 @@ import {
   groupSidebarThreadsByProject,
   dropWorkspaceHiddenProjects,
   filterSidebarWorkspaceProjects,
-  threadGroupDestinations,
   withoutRemovedCheckout,
 } from "./Sidebar.logic";
 import { scopeThreadRef, scopedThreadKey } from "@t3tools/client-runtime/environment";

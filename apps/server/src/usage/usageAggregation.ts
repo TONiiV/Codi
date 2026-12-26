@@ -5,10 +5,10 @@ import type {
   UsageDay,
   UsageModelFilter,
   UsageModelSelector,
-  ProjectId,
   UsageResolution,
   UsageTokenTotals,
 } from "@t3tools/contracts/usage";
+import type { ProjectId } from "@t3tools/contracts/baseSchemas";
 
 import { EMPTY_TOTALS, type UsageRecord } from "@t3tools/provider-core/server/usage";
 import { formatUsageDay } from "@t3tools/shared/usageFormat";

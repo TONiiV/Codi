@@ -46,6 +46,24 @@ const ownedTestProjects = await (async () => {
 const includesTestProject = (project: string) => ownedTestProjects?.has(project) ?? true;
 const cachedInclude = await cachedTestInclude();
 
+const FORK_BARREL_IMPORT_FILES = [
+  "apps/server/src/telescope/**",
+  "apps/server/src/mcp/toolkits/{telescope,memory,orchestrator}/**",
+  "apps/server/src/cli/{telescope,pack}*.ts",
+  "apps/server/src/orchestration-v2/TurnPreamble.ts",
+  "apps/server/src/usage/**",
+  "apps/server/src/provider/DeepSeekProvider.test.ts",
+  "packages/provider-deepseek/**",
+  "packages/client-runtime/src/telescope/**",
+  "packages/client-runtime/stories/ServerUsage.story.ts",
+  "apps/web/src/components/{telescope,usage}/**",
+  "apps/web/src/components/files/fileMount.ts",
+  "apps/web/src/components/RightPanelTabs.telescope.browser.test.tsx",
+  "apps/web/src/components/ChatMarkdown.browser.test.tsx",
+  "apps/web/src/components/Sidebar.logic{,.test}.ts",
+  "apps/mobile/src/features/{telescope,usage}/**",
+];
+
 const RESTRICTED_IMPORT_PATHS = [
   {
     name: "react-native",
@@ -791,6 +809,22 @@ export default defineConfig({
               ],
             },
           ],
+        },
+      },
+      {
+        // Fork code still imports the `@t3tools/contracts` root barrel and effect barrels by name.
+        files: FORK_BARREL_IMPORT_FILES,
+        rules: {
+          "eslint/no-restricted-imports": [
+            "error",
+            {
+              paths: [
+                ...RESTRICTED_IMPORT_PATHS.filter((entry) => entry.name !== "@t3tools/contracts"),
+                RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS,
+              ],
+            },
+          ],
+          "effecttsgo/prefer-namespace-import": "off",
         },
       },
       {
