@@ -28,3 +28,14 @@ it("moves locale entries under upstream's old keys to the renamed keys", () => {
     moved: 2,
   });
 });
+
+it("moves the same text under several contexts only when its translations agree", () => {
+  const english = { oldA: "Your year in T3 Code.", oldB: "Your year in T3 Code." };
+  const generated = { newA: "Your year in Codi.", newB: "Your year in Codi." };
+  expect(rekeyCatalog({ oldA: "Dein Jahr", oldB: "Dein Jahr" }, english, generated)).toEqual({
+    catalog: { newA: "Dein Jahr", newB: "Dein Jahr" },
+    moved: 2,
+  });
+  const differing = { oldA: "Dein Jahr", oldB: "Jahr" };
+  expect(rekeyCatalog(differing, english, generated)).toEqual({ catalog: differing, moved: 0 });
+});
