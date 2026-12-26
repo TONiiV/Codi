@@ -1,5 +1,5 @@
 import { DEFAULT_SERVER_SETTINGS } from "@t3tools/contracts/settings";
-import { UsageDay, type UsagePricing, type UsageSummaryInput } from "@t3tools/contracts/usage";
+import { UsageDay, type UsagePricing } from "@t3tools/contracts/usage";
 import { describe, expect, it } from "@effect/vitest";
 
 import * as Story from "../testkit/story/Story.ts";
