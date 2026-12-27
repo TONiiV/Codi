@@ -12671,7 +12671,7 @@
   "50423d47fe8e463f": "Den här kopian kan inte installera uppdateringar. Kör AppImage-filen direkt eller installera .deb-paketet på Ubuntu eller Debian.",
   "c38ec1ad5100c82e": "Manuell uppdatering krävs",
   "bfd4ecb7c3b3287e": "Öppna nedladdningssidan",
-  "f463760dbdf1e4fa": ["Uppdatera Codi till ", ["version"], " manuellt på den här datorn."],
+  "ab81db76587f0a0f": ["Uppdatera Codi till ", ["version"], " manuellt på den här datorn."],
   "b69a52f49e86a2bd": ["Kunde inte söka efter leverantörsuppdateringar: ", ["machines"]],
   "280f5129804c69ed": [["label"], " (valfritt)"],
   "025dcc42eb22e58a": "Öppna trådar vid ditt senaste meddelande",

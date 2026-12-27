@@ -1792,7 +1792,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
       }),
   );
 
-  it.effect("gives native subagents T3 Code's instructions without the thread's model", () =>
+  it.effect("gives native subagents Codi's instructions without the thread's model", () =>
     Effect.gen(function* () {
       const forSubagents = buildRuntimeInstructions({ harness: "OpenCode" });
       const { thread } = yield* openResumed([
@@ -1802,7 +1802,7 @@ it.layer(testLayer)("OpenCode2 adapter", (it) => {
         returnedRunning("call-middle", MIDDLE),
         execStart(MIDDLE),
         ...subagentStart(MIDDLE, "call-deep", DEEP, "Deep", true, forSubagents),
-        // A child of a session T3 Code does not own gets nothing.
+        // A child of a session Codi does not own gets nothing.
         ev("session.created", childCreated(CHILD, { parentID: "ses_unowned" })),
         execOk(),
       ]);

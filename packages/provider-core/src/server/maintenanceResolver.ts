@@ -1780,7 +1780,7 @@ export const enrichProviderSnapshotWithVersionAdvisory = Effect.fn(
     liveVersion === null && options?.fallbackToStale !== false
       ? yield* lastKnownProviderVersion(capabilities)
       : liveVersion;
-  // An install T3 Code has no source to ask about was never checked, which is not a failure.
+  // An install Codi has no source to ask about was never checked, which is not a failure.
   const canCheck = Boolean(
     installerLatestVersionKey(capabilities) || npmFallbackPackage(capabilities),
   );

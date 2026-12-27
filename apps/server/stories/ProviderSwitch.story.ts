@@ -1259,7 +1259,7 @@ describe("Regressions: Provider Switch & Fork Recovery", () => {
           claude: { driver: "claudeAgent", commands: ["git/hello"], scriptEnsureThread: true },
         },
       });
-      // `git/removed` is still in T3 Code's cached list, but the provider no longer has it.
+      // `git/removed` is still in Codi's cached list, but the provider no longer has it.
       const cachedCommands = Effect.provideServiceEffect(
         ProviderRegistry.ProviderRegistry,
         Effect.map(ProviderRegistry.ProviderRegistry, (registry) => ({

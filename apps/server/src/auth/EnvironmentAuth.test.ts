@@ -271,7 +271,7 @@ it.layer(Layer.mergeAll(NodeServices.layer, NodePlatformCrypto.layer))(
       Effect.gen(function* () {
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const admin = yield* serverAuth.issueSession({ label: "Owner" });
-        const names = ["T3 Code Desktop", "T3 Code Web"];
+        const names = ["Codi Desktop", "Codi Web"];
         for (const label of names) {
           const { thumbprint: proofKeyThumbprint } = makeDpopKey();
           const { credential } = yield* serverAuth.issueConnectCredential({
