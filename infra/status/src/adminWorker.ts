@@ -26,7 +26,7 @@ export const layer = AdminWorker.make(
       domain: adminDomain,
       workersDev: false,
       access: {
-        name: "T3 Code status admin",
+        name: "Codi status admin",
         // Long enough that nobody has to find a login code in the middle of an outage.
         sessionDuration: "168h",
         policies: [

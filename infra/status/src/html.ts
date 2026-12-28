@@ -230,7 +230,7 @@ export const page = (input: {
       </head>
       <body>
         <main>
-          <div class="brand">${LOGO}T3 Code status</div>
+          <div class="brand">${LOGO}Codi status</div>
           ${input.body}
         </main>
       </body>

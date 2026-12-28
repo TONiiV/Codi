@@ -131,7 +131,7 @@ export interface AggregateOptions {
   readonly untilTimeMs?: number;
   /** Sessions Codi ran, by the provider's own id. Claude's subagents carry their parent's. */
   readonly t3Sessions?: ReadonlySet<string>;
-  /** Ids derived from what T3 Code stores. They count only for their own provider's records. */
+  /** Ids derived from what Codi stores. They count only for their own provider's records. */
   readonly t3ProviderSessions?: ReadonlyMap<UsageRecord["provider"], ReadonlySet<string>>;
 }
 
