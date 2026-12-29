@@ -16,7 +16,7 @@ import {
 } from "./providerInstanceSettings.ts";
 
 /**
- * Moving a Codex instance from its ChatGPT connection, where T3 Code runs its own Codex, to the
+ * Moving a Codex instance from its ChatGPT connection, where Codi runs its own Codex, to the
  * Codex CLI and that CLI's sign-in, and back.
  */
 

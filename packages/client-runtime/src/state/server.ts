@@ -1311,7 +1311,7 @@ export function createServerEnvironmentAtoms<R, E>(
     ),
   );
   // A server picks an instance's installer when it is watched. Only Codex on a ChatGPT connection,
-  // which runs a download of T3 Code's own, reports its folders.
+  // which runs a download of Codi's own, reports its folders.
   const providerInstallerAtom = Atom.family((key: string) => {
     const [environmentId, instanceId] = JSON.parse(key) as [EnvironmentId, string];
     return Atom.make((get) => {

@@ -21,9 +21,9 @@ export const renderFeed = (updates: ReadonlyArray<PostedUpdate>, now: number): s
   `<?xml version="1.0" encoding="utf-8"?>\n${
     xml`<feed xmlns="http://www.w3.org/2005/Atom">
   <id>${SITE}/</id>
-  <title>T3 Code Status</title>
+  <title>Codi Status</title>
   <updated>${iso(updates[0]?.at ?? now)}</updated>
-  <author><name>T3 Code</name></author>
+  <author><name>Codi</name></author>
   <link rel="self" type="application/atom+xml" href="${SITE}/feed.xml"/>
   <link rel="alternate" type="text/html" href="${SITE}/"/>
 ${updates.map(

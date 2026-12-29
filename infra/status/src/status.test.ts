@@ -140,7 +140,7 @@ it.effect(
       expect(yield* status).toMatchObject({ connect: { state: "unknown" }, incidents: [] });
       const feed = yield* visit("/feed.xml");
       expect([...feed.matchAll(/<title>(.*?)<\/title>/g)].map(([, title]) => title)).toEqual([
-        "T3 Code Status",
+        "Codi Status",
         "Resolved: T3 Connect was down",
         "T3 Connect is down",
         "T3 Connect is down",
