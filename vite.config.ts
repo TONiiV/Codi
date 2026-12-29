@@ -4,6 +4,7 @@ import * as NodeURL from "node:url";
 import { remoteCacheUrl } from "./infra/task-cache/src/remoteCache.ts";
 import { cachedTestInclude, cachedTestTasks } from "./scripts/lib/cached-tests.ts";
 import { cliTestFiles } from "./scripts/lib/cli-test-files.ts";
+import { testWorkerLimit } from "./packages/shared/src/testing/workerLimit.ts";
 import legacyMockSoupAllowlist from "./oxlint-plugin-t3code/legacy-mock-soup-allowlist.json" with { type: "json" };
 
 const TEST_EXCLUDE = [
@@ -45,6 +46,24 @@ const ownedTestProjects = await (async () => {
 const includesTestProject = (project: string) => ownedTestProjects?.has(project) ?? true;
 const cachedInclude = await cachedTestInclude();
 
+const FORK_BARREL_IMPORT_FILES = [
+  "apps/server/src/telescope/**",
+  "apps/server/src/mcp/toolkits/{telescope,memory,orchestrator}/**",
+  "apps/server/src/cli/{telescope,pack}*.ts",
+  "apps/server/src/orchestration-v2/TurnPreamble.ts",
+  "apps/server/src/usage/**",
+  "apps/server/src/provider/DeepSeekProvider.test.ts",
+  "packages/provider-deepseek/**",
+  "packages/client-runtime/src/telescope/**",
+  "packages/client-runtime/stories/ServerUsage.story.ts",
+  "apps/web/src/components/{telescope,usage}/**",
+  "apps/web/src/components/files/fileMount.ts",
+  "apps/web/src/components/RightPanelTabs.telescope.browser.test.tsx",
+  "apps/web/src/components/ChatMarkdown.browser.test.tsx",
+  "apps/web/src/components/Sidebar.logic{,.test}.ts",
+  "apps/mobile/src/features/{telescope,usage}/**",
+];
+
 const RESTRICTED_IMPORT_PATHS = [
   {
     name: "react-native",
@@ -56,6 +75,11 @@ const RESTRICTED_IMPORT_PATHS = [
     name: "@t3tools/client-runtime",
     message:
       "Import from an explicit @t3tools/client-runtime/* subpath. The package has no root export.",
+  },
+  {
+    name: "@t3tools/contracts",
+    message:
+      "Import from an explicit @t3tools/contracts/* subpath. The package has no root export: a barrel loads every schema.",
   },
   {
     name: "@pierre/diffs/react",
@@ -221,7 +245,7 @@ const EFFECT_RULES = {
   "effecttsgo/prefer-effect-number": "off",
   "effecttsgo/prefer-effect-record": "off",
   "effecttsgo/prefer-effect-string": "off",
-  "effecttsgo/prefer-namespace-import": "off",
+  "effecttsgo/prefer-namespace-import": "error",
   "effecttsgo/prefer-schema-over-json": "off",
   "effecttsgo/prefer-schema-tagged-error": "error",
   "effecttsgo/prefer-schema-type-property": "error",
@@ -338,6 +362,7 @@ export default defineConfig({
     },
   },
   test: {
+    ...testWorkerLimit(),
     environment: "node",
     // Fixture subprocesses must not inherit the outer task runner’s cache policy.
     env: { VP_REMOTE_CACHE: "off", VP_REMOTE_CACHE_URL: "", T3_CACHED_TEST_INCLUDE: "" },
@@ -434,6 +459,14 @@ export default defineConfig({
         files: [".devcontainer/devcontainer.json"],
         options: {
           trailingComma: "none",
+        },
+      },
+      {
+        // Short messages on one line. Collapsing also undoes the indentation `gt generate` writes.
+        files: ["apps/*/src/i18n/translations/*.json"],
+        options: {
+          printWidth: 320,
+          objectWrap: "collapse",
         },
       },
     ],
@@ -768,9 +801,30 @@ export default defineConfig({
                   message:
                     "A forge's client entry is UI-only; the server reads its `shared/definition`.",
                 },
+                {
+                  group: ["@t3tools/shared/*Copy"],
+                  message:
+                    "The server stays English without gt-i18n; import the non-Copy sibling from @t3tools/shared.",
+                },
               ],
             },
           ],
+        },
+      },
+      {
+        // Fork code still imports the `@t3tools/contracts` root barrel and effect barrels by name.
+        files: FORK_BARREL_IMPORT_FILES,
+        rules: {
+          "eslint/no-restricted-imports": [
+            "error",
+            {
+              paths: [
+                ...RESTRICTED_IMPORT_PATHS.filter((entry) => entry.name !== "@t3tools/contracts"),
+                RESTRICTED_PULL_REQUEST_GLYPH_IMPORTS,
+              ],
+            },
+          ],
+          "effecttsgo/prefer-namespace-import": "off",
         },
       },
       {

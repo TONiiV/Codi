@@ -12,9 +12,6 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /** Bump for incompatible UsageSummary changes; skipped unknown array variants need no bump. */
 export const USAGE_CONTRACT_VERSION = 7 as const;
 
-/** Clients that send no contractVersion reject anything newer than this, so servers answer them with it. */
-export const USAGE_UNVERSIONED_CLIENT_CONTRACT_VERSION = 6 as const;
-
 export const USAGE_MERGE_COMPATIBLE_SINCE = 4 as const;
 
 /** Servers before this version send buckets without a projectId. */
@@ -30,6 +27,7 @@ export const UsageProviderKind = Schema.Literals([
   "pi",
   "muse",
   "deepseek",
+  "githubCopilot",
 ]);
 export type UsageProviderKind = typeof UsageProviderKind.Type;
 
@@ -74,6 +72,8 @@ export const UsageBucket = Schema.Struct({
   projectId: Schema.optional(ProjectId),
   totals: UsageTokenTotals,
   costUsd: Schema.Number,
+  /** The part of `costUsd` from sessions Codi is known to have run. Absent when there is none. */
+  t3CostUsd: Schema.optional(Schema.Number),
   cacheSavingsUsd: Schema.Number,
   /** Cached input with a known rate, even when the provider supplies the total. Absent on older servers. */
   pricedCachedInputTokens: Schema.optional(NonNegativeInt),

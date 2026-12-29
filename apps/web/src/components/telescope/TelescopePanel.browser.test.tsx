@@ -202,7 +202,7 @@ describe("TelescopePanel", () => {
       return { row, [Symbol.dispose]: () => row.remove() };
     }
 
-    it("opens the task named by the URL at 60% of the row, follows the row, and closing its tab clears the param", async () => {
+    it("opens the task named by the URL at 60% of the row, shrinks with the row, and closing its tab clears the param", async () => {
       await using _viewport = await setup();
       using mount = mountRow();
       await using screen = await render(
@@ -215,9 +215,9 @@ describe("TelescopePanel", () => {
       const host = document.querySelector<HTMLElement>('[style*="--resizable-width"]')!;
       expect(host.style.getPropertyValue("--resizable-width")).toBe("600px");
 
-      mount.row.style.width = "1200px";
+      mount.row.style.width = "800px";
       await vi.waitFor(() =>
-        expect(host.style.getPropertyValue("--resizable-width")).toBe("720px"),
+        expect(host.style.getPropertyValue("--resizable-width")).toBe("440px"),
       );
       expect(searchTask(screen)).toBe("t1");
 
