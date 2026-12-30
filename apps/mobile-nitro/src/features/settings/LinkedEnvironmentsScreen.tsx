@@ -127,7 +127,7 @@ function LinkedEnvironments({ environmentId, environmentLabel }: SectionProps) {
         alert(
           mNow(msg`${{ label: link.label }} did not answer`),
           mNow(
-            msg`Revoke "T3 Code · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
+            msg`Revoke "Codi · …" in ${{ label: link.label }}'s Sharing & access to end the session there too.`,
           ),
         );
       }

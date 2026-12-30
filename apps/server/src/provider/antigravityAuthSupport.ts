@@ -266,7 +266,7 @@ function antigravityEnvironment(
 
 /**
  * Separates what belongs to one thread, which a process that serves several must not carry. That is
- * every T3 Code variable the thread adds: one left in would also keep each thread from sharing.
+ * every Codi variable the thread adds: one left in would also keep each thread from sharing.
  */
 export const splitSessionEnvironment = (
   environment: NodeJS.ProcessEnv,

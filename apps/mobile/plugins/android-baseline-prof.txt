@@ -1,4 +1,4 @@
-# T3 Code Android cold-start Baseline Profile
+# Codi Android cold-start Baseline Profile
 # Derived from cold-start ART profiles captured on Galaxy S25 Ultra (Android 16).
 # Neither React Native nor Expo ships library baseline profiles; covering their
 # cold-start packages plus Compose and Kotlin reflection lets Play Store cloud
