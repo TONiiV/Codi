@@ -197,7 +197,9 @@ export function FilePreviewDialogHost(props: {
     }
     // The panel can mount before the dialog unmounts. Move the same reveal with its position.
     savePosition.current?.();
-    useRightPanelStore.getState().openFile(threadRef, relativePath, line, "kept", revealRequestId);
+    useRightPanelStore
+      .getState()
+      .openFile(threadRef, relativePath, line, "kept", undefined, revealRequestId);
   };
   return (
     <Dialog
