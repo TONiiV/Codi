@@ -1550,7 +1550,7 @@ function KeybindingIssuesSection({
       title={gt`Needs attention`}
       description={
         issues.some((issue) => issue.kind === "keybindings.invalid-entry")
-          ? gt`T3 Code ignores these entries in keybindings.json until they are fixed or removed.`
+          ? gt`Codi ignores these entries in keybindings.json until they are fixed or removed.`
           : undefined
       }
     >

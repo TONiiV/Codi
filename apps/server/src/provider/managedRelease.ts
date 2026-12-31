@@ -97,7 +97,7 @@ export const customBinaryPaths = Effect.fn("customBinaryPaths")(function* (
     const configured = hasBinaryPath(config) ? config.binaryPath.trim() : "";
     const binaryPath = expandHomePath(configured || (driver === CODEX ? "codex" : ""), home);
     if (!binaryPath) continue;
-    // Managed Codex starts T3 Code's own executable and only carries the default name. A custom path
+    // Managed Codex starts Codi's own executable and only carries the default name. A custom path
     // still counts: turning managed setup off keeps it, and Codex then starts from it.
     if (driver === CODEX && binaryPath === "codex" && usesManagedSetup(config)) continue;
     const hasSecretPath = environment?.some(

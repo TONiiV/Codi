@@ -278,9 +278,7 @@ const reportDraftSave = createDraftSaveReporter(() => {
     toastManager.add({
       type: "error",
       title: m(msg("Draft not saved")),
-      description: m(
-        msg("Storage may be full. Copy your text before you reload or close T3 Code."),
-      ),
+      description: m(msg("Storage may be full. Copy your text before you reload or close Codi.")),
       timeout: 0,
     }),
   );
