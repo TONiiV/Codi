@@ -59,7 +59,7 @@ jobs:
   # Always runs, and only reads: a fork archive ships only when the fork's own CI built it.
   fork_archives:
     name: Fork archives
-    runs-on: blacksmith-2vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Checkout
@@ -535,6 +535,10 @@ jobs:
             ${{ strategy.job-total == 1 &&
               contains(format(' {0} ', needs.changes.outputs.test_packages), ' @t3tools/mobile ')
               && 'mobile' || matrix.suite }}
+
+      # Ubuntu's AppArmor blocks unprivileged user namespaces, which Cursor's sandbox tests need.
+      - name: Allow user namespaces for sandbox tests
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
 
       # `changes` lists the affected packages, or nothing when all of them are.
       - name: Test
