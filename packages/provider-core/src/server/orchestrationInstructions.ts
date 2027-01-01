@@ -26,7 +26,7 @@ export const t3CodeOrchestrationSections = (
 ): ReadonlyArray<string> => [
   `## Codi orchestration
 
-Ordinary coding tasks need no T3 tools. Asked about the running T3 Code app: T3 tools first (\`t3_environment_read\`), then files/web.
+Ordinary coding tasks need no T3 tools. Asked about the running Codi app: T3 tools first (\`t3_environment_read\`), then files/web.
 
 - ${
     nativeSubagents

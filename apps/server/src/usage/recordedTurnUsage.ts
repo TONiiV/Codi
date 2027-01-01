@@ -42,7 +42,7 @@ interface TurnRow {
 
 const encodeIds = Schema.encodeSync(Schema.fromJsonString(Schema.Array(Schema.String)));
 
-/** The tokens T3 Code recorded for finished turns of these instances, stopped turns included. */
+/** The tokens Codi recorded for finished turns of these instances, stopped turns included. */
 const readRecordedTurns = Effect.fn("readRecordedTurns")(function* (input: {
   readonly driver: string;
   readonly provider: UsageProviderKind;
@@ -275,7 +275,7 @@ function unreportedTurns(
 }
 
 /**
- * The turns T3 Code recorded that an account's history leaves out, with what merged environments
+ * The turns Codi recorded that an account's history leaves out, with what merged environments
  * need to count each once. The turns get a source of their own, because merging keeps one copy
  * of an account's history but every machine's turns.
  */

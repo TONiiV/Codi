@@ -100,7 +100,7 @@ export interface ProviderUsageScan {
     | null;
   readonly refreshing?: true;
   /**
-   * Set when this is an account's history that can leave out usage. Turns T3 Code recorded on
+   * Set when this is an account's history that can leave out usage. Turns Codi recorded on
    * these instances between `sinceMs` and `untilMs` fill its gaps.
    */
   readonly accountHistory?: {

@@ -1551,7 +1551,7 @@ const make = Effect.gen(function* () {
     environmentId: hereId,
     requestNamespace: "delegation-recovery",
     thread: undefined,
-    client: { sessionId: "delegation-recovery", label: "T3 Code", access: "full-access" },
+    client: { sessionId: "delegation-recovery", label: "Codi", access: "full-access" },
     capabilities: new Set(["orchestration"]),
     issuedAt: 0,
   };

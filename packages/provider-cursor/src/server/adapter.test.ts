@@ -1104,12 +1104,12 @@ describe("CursorAdapter", () => {
       assert.deepEqual(yield* send(), told(false, false, true));
       assert.deepEqual(yield* send(), told(false, false, false));
       assert.include(durableInstructions, "Use `delegate_task` for subagents");
-      assert.include(durableInstructions, "## T3 Code devices");
+      assert.include(durableInstructions, "## Codi devices");
       teamBlocksT3 = true;
       yield* send();
       assert.isUndefined(sentServers.at(-1));
       assert.include(durableInstructions, "ask_user_question", "the question tool outlives MCP");
-      assert.notInclude(durableInstructions, "## T3 Code orchestration");
+      assert.notInclude(durableInstructions, "## Codi orchestration");
       teamBlocksT3 = false;
       durable = false;
       yield* reopen();
@@ -1207,7 +1207,7 @@ describe("CursorAdapter", () => {
       assert.lengthOf(sentMessages, 0);
 
       const instructionCopies = (index: number) =>
-        sentMessages[index]!.split("## T3 Code orchestration").length - 1;
+        sentMessages[index]!.split("## Codi orchestration").length - 1;
       const savedInstructions = () =>
         thread.currentProviderThread().nativeMetadata?.deliveredInstructions?.instructions;
 
@@ -2598,16 +2598,16 @@ describe("CursorAdapter", () => {
       yield* thread.startTurn("What is 17 + 25?");
 
       const context = yield* Deferred.await(backend.requestContext);
-      assert.isTrue(context.includes("## T3 Code orchestration"));
-      assert.isTrue(context.includes("## T3 Code browser"));
-      assert.isFalse(context.includes("## T3 Code devices"));
+      assert.isTrue(context.includes("## Codi orchestration"));
+      assert.isTrue(context.includes("## Codi browser"));
+      assert.isFalse(context.includes("## Codi devices"));
       // Global type (3), user source (4) and isSavedUserRule (18): Cursor rereads only such
       // rules on every turn, so a change in tool access applies before the next compaction.
       assert.isTrue(
         protoGet(context, 2)?.subarray(-9).equals(Buffer.from("1a020a002002900101", "hex")),
       );
       assert.include(sent[0], "What is 17 + 25?");
-      assert.notInclude(sent[0], "## T3 Code orchestration");
+      assert.notInclude(sent[0], "## Codi orchestration");
     }).pipe(Effect.scoped, Effect.provide(CURSOR_TEST_LAYER)),
   );
 

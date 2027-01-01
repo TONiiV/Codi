@@ -75,7 +75,7 @@ const PROBE_SUCCESS_TTL_MS = 15 * 60 * 1_000;
 const PROBE_PROVISIONAL_TTL_MS = 30 * 1_000;
 // An agent that always reports one model should stop costing a startup every 30 seconds.
 const PROBE_PROVISIONAL_MAX_TTL_MS = 5 * 60 * 1_000;
-// A sign-in outside T3 Code sends no event, so a signed-out agent is still started now and then.
+// A sign-in outside Codi sends no event, so a signed-out agent is still started now and then.
 const SIGNED_OUT_RECHECK_MS = 5 * 60 * 1_000;
 const SIGNED_OUT_RECHECK_MAX_MS = 30 * 60 * 1_000;
 const REGISTRY_REFRESH_FAILURE_BACKOFF_MS = 60 * 1_000;
@@ -1237,7 +1237,7 @@ export const AcpRegistryDriver: ProviderDriver<AcpRegistrySettings, AcpRegistryD
                         customModels: effectiveConfig.customModels,
                         now,
                       });
-                      // Session activity hints at a sign-in outside T3 Code but does not prove one,
+                      // Session activity hints at a sign-in outside Codi but does not prove one,
                       // so the next interval checks and the auth status stays until then.
                       return next.signedOut === undefined
                         ? next
