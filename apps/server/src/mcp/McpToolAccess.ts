@@ -24,6 +24,7 @@ import {
 } from "../orchestration-v2/DispatchModeLimit.ts";
 import * as ProviderContinuationRequests from "@t3tools/provider-core/server/ProviderContinuationRequests";
 import * as PeerForwarding from "../peer/PeerForwarding.ts";
+import { linkOnlyParameters } from "./advertisedJsonSchema.ts";
 import * as ToolFailures from "./ToolFailures.ts";
 import {
   assertFullAccessNamingLink,
@@ -517,6 +518,7 @@ const routed = Effect.fn("McpToolAccess.routed")(function* <Tools extends Record
       return yield* Effect.die(
         `${name} takes a linked environment, but it acts as its calling thread, which is here.`,
       );
+    const linkOnly = linkOnlyParameters(tool);
     handlers[name] = ({ environmentId, ...params }: { readonly environmentId?: EnvironmentId }) =>
       Effect.gen(function* () {
         const scope = yield* McpInvocationContext.McpInvocationContext;
@@ -527,10 +529,15 @@ const routed = Effect.fn("McpToolAccess.routed")(function* <Tools extends Record
         if (scope.linkedEnvironments === false) return yield* PeerForwarding.linkedEnvironmentsOff;
         yield* (remote as RemoteCheck<typeof params>)(params);
         if (Option.isNone(forwarding)) return yield* linksUnavailable;
-        const forward = forwarding.value.call(scope, tool, target, { ...params, environmentId });
+        // The peer trusts these from this link, so only this server's own services set them.
+        const sent =
+          linkOnly.length === 0
+            ? params
+            : Object.fromEntries(Object.entries(params).filter(([key]) => !linkOnly.includes(key)));
+        const forward = forwarding.value.call(scope, tool, target, { ...sent, environmentId });
         // A Telescope run's dispatching call is refused here, before it goes.
-        const result = yield* Gate.gateDispatch(name, { ...params, environmentId }, forward);
-        return forwarded === undefined ? result : yield* forwarded(params, target, result);
+        const result = yield* Gate.gateDispatch(name, { ...sent, environmentId }, forward);
+        return forwarded === undefined ? result : yield* forwarded(sent, target, result);
       });
   }
   // The MCP result of a declared failure is its message, so its code is noted here for analytics.
