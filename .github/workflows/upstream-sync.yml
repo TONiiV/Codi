@@ -203,6 +203,11 @@ jobs:
         with:
           install: "false"
 
+      # Ubuntu's AppArmor blocks unprivileged user namespaces, which Cursor's sandbox tests need.
+      - name: Allow user namespaces for sandbox tests
+        if: steps.fetch.outputs.run == 'true'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Re-apply the rename and check
         id: check
         if: steps.fetch.outputs.run == 'true'
