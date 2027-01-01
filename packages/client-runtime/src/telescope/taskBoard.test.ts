@@ -505,7 +505,8 @@ describe("board watch", () => {
       // A failed read counts as stale, so the refresh and the revalidation each read once.
       expect(yield* nextReads(2)).toEqual(["tasks", "tasks"]);
       const restored = yield* nextWatch;
-      expect(yield* nextReads(4)).toEqual(["decisions", "task:t2", "tasks", "tasks"]);
+      // The board list still being read from the refresh is not read again for the new watch.
+      expect(yield* nextReads(3)).toEqual(["decisions", "task:t2", "tasks"]);
       yield* Queue.offer(restored, decided);
       expect(yield* nextReads(1)).toEqual(["decisions"]);
       expect(yield* unread).toBe(0);
