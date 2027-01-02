@@ -76,6 +76,7 @@ const panelless = (hostRef: ReturnType<typeof scopeThreadRef>) => ({
   hostRef,
   openToolDiff: () => {},
   runShellCommand: () => {},
+  focusComposer: () => {},
 });
 
 /** The agent's resident thread once the shell lists it; a deleted or archived one starts over. */
