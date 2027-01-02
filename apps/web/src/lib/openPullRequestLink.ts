@@ -1,7 +1,8 @@
 import { scopedThreadKey } from "@t3tools/client-runtime/environment";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import { parsePullRequestAnchor } from "@t3tools/shared/pullRequestAnchor";
-import type { EnvironmentId, ProjectId, ScopedThreadRef } from "@t3tools/contracts";
+import type { EnvironmentId, ProjectId } from "@t3tools/contracts/baseSchemas";
+import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import { useAtomValue } from "@effect/atom-react";
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type MouseEvent } from "react";
@@ -17,9 +18,11 @@ import { sourceControlClients } from "@t3tools/client-runtime/source-control-cli
 import { canOpenLinksInApp } from "../browser/browserLinkTarget";
 import { openUrlInPreview } from "../browser/openFileInPreview";
 import { useOpenLink } from "../browser/useOpenLink";
+import { clearedIssueSelection } from "../components/issue/issuesSearch.logic";
 import { useClientSettings } from "../hooks/useSettings";
 import { stackedThreadToast, toastManager } from "../components/ui/toast";
 import {
+  ISSUES_PANEL_REF,
   PULL_REQUESTS_PANEL_REF,
   rightPanelHostRef,
   rightPanelOffers,
@@ -92,6 +95,7 @@ function shouldOpenPullRequestExternally(
 export function useOpenChangeRequestLink(
   threadRef?: ScopedThreadRef,
   panelRef?: ScopedThreadRef,
+  projectId?: ProjectId,
 ): (
   event: Pick<
     MouseEvent<HTMLElement>,
@@ -128,7 +132,9 @@ export function useOpenChangeRequestLink(
         projectId:
           (clickedThreadRef && clickedThreadRef !== resolvedThreadRef
             ? readThreadShell(clickedThreadRef)?.projectId
-            : undefined) ?? commitThread?.projectId,
+            : undefined) ??
+          projectId ??
+          commitThread?.projectId,
         primaryEnvironmentId,
         lendHostProject: resolvedPanelRef !== undefined,
       });
@@ -162,7 +168,7 @@ export function useOpenChangeRequestLink(
           ...(revealUrl === undefined ? {} : { revealUrl }),
           number,
         });
-        // The pull request list keeps its selection in the URL; the Issues page's panel does not.
+        // The pull request list names the open one in its URL. Issues names only issues, so it clears that.
         if (resolvedPanelRef === PULL_REQUESTS_PANEL_REF) {
           void navigate({
             to: "/pull-requests",
@@ -173,6 +179,13 @@ export function useOpenChangeRequestLink(
               ...pullRequestsSearch,
             }),
             replace: true,
+          });
+        }
+        if (resolvedPanelRef === ISSUES_PANEL_REF && router.state.location.pathname === "/issues") {
+          void navigate({
+            from: "/issues",
+            to: "/issues",
+            search: (previous) => ({ ...previous, ...clearedIssueSelection }),
           });
         }
         return true;

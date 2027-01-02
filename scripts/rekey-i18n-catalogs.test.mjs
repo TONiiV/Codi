@@ -4,8 +4,8 @@ import { rekeyCatalog } from "./rekey-i18n-catalogs.mjs";
 
 it("moves locale entries under upstream's old keys to the renamed keys", () => {
   const english = {
-    old1: "Update T3 Code",
-    old2: ["T3 Code on ", ["host"]],
+    old1: "Update Codi",
+    old2: ["Codi on ", ["host"]],
     new1: "Update Codi",
     new2: ["Codi on ", ["host"]],
     same: "Close",
@@ -30,7 +30,7 @@ it("moves locale entries under upstream's old keys to the renamed keys", () => {
 });
 
 it("moves the same text under several contexts only when its translations agree", () => {
-  const english = { oldA: "Your year in T3 Code.", oldB: "Your year in T3 Code." };
+  const english = { oldA: "Your year in Codi.", oldB: "Your year in Codi." };
   const generated = { newA: "Your year in Codi.", newB: "Your year in Codi." };
   expect(rekeyCatalog({ oldA: "Dein Jahr", oldB: "Dein Jahr" }, english, generated)).toEqual({
     catalog: { newA: "Dein Jahr", newB: "Dein Jahr" },

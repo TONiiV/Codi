@@ -12,9 +12,6 @@ import { ProviderDriverKind, ProviderInstanceId } from "./providerInstance.ts";
 /** Bump for incompatible UsageSummary changes; skipped unknown array variants need no bump. */
 export const USAGE_CONTRACT_VERSION = 7 as const;
 
-/** Clients that send no contractVersion reject anything newer than this, so servers answer them with it. */
-export const USAGE_UNVERSIONED_CLIENT_CONTRACT_VERSION = 6 as const;
-
 export const USAGE_MERGE_COMPATIBLE_SINCE = 4 as const;
 
 /** Servers before this version send buckets without a projectId. */
@@ -30,6 +27,7 @@ export const UsageProviderKind = Schema.Literals([
   "pi",
   "muse",
   "deepseek",
+  "githubCopilot",
 ]);
 export type UsageProviderKind = typeof UsageProviderKind.Type;
 
@@ -74,6 +72,8 @@ export const UsageBucket = Schema.Struct({
   projectId: Schema.optional(ProjectId),
   totals: UsageTokenTotals,
   costUsd: Schema.Number,
+  /** The part of `costUsd` from sessions Codi is known to have run. Absent when there is none. */
+  t3CostUsd: Schema.optional(Schema.Number),
   cacheSavingsUsd: Schema.Number,
   /** Cached input with a known rate, even when the provider supplies the total. Absent on older servers. */
   pricedCachedInputTokens: Schema.optional(NonNegativeInt),
@@ -120,6 +120,25 @@ export const UsageSource = Schema.Struct({
   message: Schema.NullOr(TrimmedNonEmptyString),
   /** Cached response during refresh; repeat with awaitRefresh for fresh data. */
   refreshing: Schema.optionalKey(Schema.Literal(true)),
+  /**
+   * On an account's history, which several environments can read: how many events it has in each
+   * bucket period (`hourStart`, else `day`), before model filtering.
+   */
+  accountEvents: Schema.optionalKey(Schema.Record(Schema.String, NonNegativeInt)),
+  /** On turns this server recorded to fill gaps in the account history at `account`. */
+  accountFill: Schema.optionalKey(
+    Schema.Struct({
+      account: NonBlankString,
+      /** First and last period in which an event could cover the turns bucketed in a period. */
+      spans: Schema.optionalKey(
+        Schema.Record(Schema.String, Schema.Tuple([Schema.String, Schema.String])),
+      ),
+      /** This source's distinct sessions, grouped by the periods they were counted in. */
+      sessions: Schema.Array(
+        Schema.Struct({ count: NonNegativeInt, periods: Schema.Array(Schema.String) }),
+      ),
+    }),
+  ),
 });
 export type UsageSource = typeof UsageSource.Type;
 
