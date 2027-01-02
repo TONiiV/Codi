@@ -5630,10 +5630,14 @@ export const layer = Layer.unwrap(
                   Layer.succeed(TelescopeWorkers.WorkerDispatch, telescopeWorkers),
                 ),
               ),
-              Layer.provide(Layer.succeed(PeerThreadRelay.PeerThreadRelay, peerThreadRelay)),
-              Layer.provide(Layer.succeed(PeerClientPairing.PeerClientPairing, peerClientPairing)),
-              Layer.provide(Layer.succeed(ThreadHandoff.ThreadHandoff, threadHandoff)),
-              Layer.provide(Layer.succeed(CaptainClaims.CaptainClaims, captainClaims)),
+              Layer.provide(
+                Layer.mergeAll(
+                  Layer.succeed(PeerThreadRelay.PeerThreadRelay, peerThreadRelay),
+                  Layer.succeed(PeerClientPairing.PeerClientPairing, peerClientPairing),
+                  Layer.succeed(ThreadHandoff.ThreadHandoff, threadHandoff),
+                  Layer.succeed(CaptainClaims.CaptainClaims, captainClaims),
+                ),
+              ),
               Layer.provide(
                 SourceControlDiscovery.layer.pipe(
                   Layer.provide(

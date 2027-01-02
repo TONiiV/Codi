@@ -21,6 +21,7 @@ import * as Stream from "effect/Stream";
 import type { Tool, Toolkit } from "effect/ai";
 
 import * as PendingUploadOwners from "../../../assets/PendingUploadOwners.ts";
+import * as AgentPullRequestEnds from "../../../orchestration-v2/AgentPullRequestEnds.ts";
 import * as ProjectStore from "../../../orchestration-v2/ProjectStore.ts";
 import * as TaskFolderStore from "../../../workspace/TaskFolderStore.ts";
 import * as WorkspaceFolders from "../../../workspace/WorkspaceFolders.ts";
@@ -145,6 +146,7 @@ const layer = (opened: Array<string>) =>
         Layer.mock(PullRequestService.PullRequestService)({ pollsChecks: () => false }),
         Layer.mock(GitManager.GitManager)({}),
         Layer.mock(PullRequestReviewGuideService.PullRequestReviewGuideService)({}),
+        AgentPullRequestEnds.layer,
         Layer.mock(PullRequestSyncReactor.PullRequestSyncReactor)({}),
         Layer.mock(PullRequestWatchService.PullRequestWatchService)({
           setWatching: ({ threadId }) =>
