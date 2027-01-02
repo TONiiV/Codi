@@ -59,7 +59,7 @@ export const describeStep = (step: Step): string => {
     case "FailWrites":
       return step.failing ? "event writes fail" : "event writes work again";
     case "CloseSession":
-      return `${step.threadId} session closed by T3 Code`;
+      return `${step.threadId} session closed by Codi`;
     case "ResumeQueuedRuns":
       return "resumeQueuedRuns";
     case "Advance":

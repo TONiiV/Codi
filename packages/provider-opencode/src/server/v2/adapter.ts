@@ -6302,7 +6302,7 @@ export const make = Effect.fn("OpenCode2Adapter.make")(function* (instanceId: Pr
     ) {
       const missing = new ProviderAdapter.ProviderAdapterProtocolError({
         driver: OPENCODE_PROVIDER,
-        detail: "T3 Code could not locate the exact turn boundary in this OpenCode conversation.",
+        detail: "Codi could not locate the exact turn boundary in this OpenCode conversation.",
       });
       // OpenCode puts finished wakes before the foreground prompt. T3 replays them after it.
       // Only the last replay includes the whole group in both histories.

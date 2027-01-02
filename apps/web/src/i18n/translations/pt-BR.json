@@ -13313,7 +13313,7 @@
   "cb83e14ad717d5f0": "Próxima pergunta",
   "c87386ccda2d1e05": ["A sessão terminou antes da sua resposta.", " ", { "t": "InlineButton", "i": 1, "c": "Peça ao capitão para retomar" }],
   "c74b8abf3a7328a7": "Escrevendo uma resposta",
-  "5a6e1a112b0c3b9d": "Aguarda algo que você precisa fazer fora do T3 Code. Abra a thread para ver os detalhes.",
+  "da287339b0003f70": "Aguarda algo que você precisa fazer fora do Codi. Abra a thread para ver os detalhes.",
   "05cc69253c973f86": "Precisa da sua resposta",
   "7806019415edaa60": [["count", "plural", { "one": [["count"], " thread precisa de você"], "other": [["count"], " threads precisam de você"] }]],
   "57dc123a383c3d0f": [["count"], " em andamento"],

@@ -1016,7 +1016,7 @@ const CLAUDE_REPLACEMENT_REASONS = {
   plan: "switching Plan mode on or off",
   permissions: "a change of permission mode",
   account: "a change of GitHub account",
-  connection: "reconnecting Claude to T3 Code's tools",
+  connection: "reconnecting Claude to Codi's tools",
   tools: "a change to MCP servers or skills",
   restart: "restarting Claude for this message",
 };
@@ -3211,7 +3211,7 @@ export function makeClaudeQueryOptions(input: {
   /** The thread's T3 MCP session holds the `device` capability. */
   readonly deviceToolsAvailable?: boolean;
   readonly homeWidgetsAvailable?: boolean;
-  /** A captain only gets T3 Code's tools, and its brief comes with its messages. */
+  /** A captain only gets Codi's tools, and its brief comes with its messages. */
   readonly captain?: boolean;
   /** `hasClaudeManagedMcpConfig`: it already keeps other servers out and forbids the strict flag. */
   readonly managedMcpConfig?: boolean;

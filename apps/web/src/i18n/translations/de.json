@@ -13607,7 +13607,7 @@
   "cb83e14ad717d5f0": "Nächste Frage",
   "c87386ccda2d1e05": ["Die Sitzung endete, bevor du geantwortet hast.", " ", { "t": "InlineButton", "i": 1, "c": "Bitte den Captain, weiterzumachen" }],
   "c74b8abf3a7328a7": "Antwort wird geschrieben",
-  "5a6e1a112b0c3b9d": "Wartet darauf, dass du etwas außerhalb von T3 Code tust. Öffne den Thread für Details.",
+  "da287339b0003f70": "Wartet darauf, dass du etwas außerhalb von Codi tust. Öffne den Thread für Details.",
   "05cc69253c973f86": "Braucht deine Antwort",
   "7806019415edaa60": [["count", "plural", { "one": [["count"], " Thread braucht dich"], "other": [["count"], " Threads brauchen dich"] }]],
   "57dc123a383c3d0f": [["count"], " in Arbeit"],

@@ -18,7 +18,7 @@ export const CAPTAIN_TOOLS: ReadonlySet<string> = new Set<T3McpToolId>([
   "t3_thread_interrupt",
   "t3_captain_thread",
   "t3_pending_request",
-  // Its threads may not watch: T3 Code has the parent do it, and the captain passes the news on.
+  // Its threads may not watch: Codi has the parent do it, and the captain passes the news on.
   "watch_pull_request",
   "unwatch_pull_request",
   "t3_project_list",

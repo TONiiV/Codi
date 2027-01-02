@@ -832,7 +832,7 @@ export function captainRequestText(request: CaptainRequest, resolve: M): string 
     case "action":
       return (
         request.text ??
-        resolve(msg("It waits for something you do outside T3 Code. Open the thread for details."))
+        resolve(msg("It waits for something you do outside Codi. Open the thread for details."))
       );
     case "secret":
       return request.item.label;
